@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-10-04T15:28:27.438Z",
+  "source": "chapters/05 Verbs, tense, and aspect.tex",
+  "sourceSha256": "c172fd7970c95eeff72bb4063ca47d11ee5068c6aaa5f6b7fce488beef3575a2",
+  "exampleLabels": [
+    "ex:ti-verbs",
+    "ex:know-comps"
+  ],
+  "exactExamplesVerified": [
+    "She reads.",
+    "She reads blogs.",
+    "I know your name.",
+    "I know that you study grammar."
+  ],
+  "dictionaryLabelsRetained": true,
+  "feedbackUsesComparison": true,
+  "draftRestoration": true,
+  "caseExportContainsComparison": true,
+  "promptAligned": true,
+  "widthsWithoutOverflow": [
+    390,
+    320
+  ],
+  "runtimeErrors": [],
+  "simulatedInput": true
+}

@@ -1,0 +1,67 @@
+{
+  "completed_at": "2026-10-04T15:03:54.020291+00:00",
+  "status": "working local prototype; opened in the default browser; not published",
+  "approval": "Brett: rd approved without comment; Roughdraft session 42555 also returned Review completed with one event.",
+  "plan": "supplements/interactive/next-build-plan-2026-10-04.md",
+  "plan_comments": 0,
+  "subsequent_correction": "Brett requested that quickly be identified as an uncontroversial Adv; added above modification examples and to the LLM prompt.",
+  "url": "http://127.0.0.1:56928/",
+  "preview_session_id": 59624,
+  "features": [
+    "three-stage case builder",
+    "two evidence families with selectable contributions",
+    "five reason-specific feedback paths",
+    "three recorded prediction branches",
+    "immutable initial explanation and prediction",
+    "side-by-side initial/revised explanations on desktop",
+    "annotated comparison",
+    "local draft restoration",
+    "reset confirmation",
+    "case export",
+    "source-grounded LLM prompt export",
+    "manual-copy fallback"
+  ],
+  "validation": {
+    "interaction_checks": 52,
+    "runtime_errors": [],
+    "source_check": "qa/source-check.json",
+    "keyboard_and_webmcp": "qa/keyboard-and-tools.json",
+    "desktop_mobile_visuals_inspected": true,
+    "opening_revision": "qa/dictionary-opening-check.json",
+    "verb_comparison_revision": "qa/know-comparison-check.json"
+  },
+  "limitations": [
+    "Three native select menus were configured using the select API. Headless Chromium ignored keyboard selection even for an isolated bare select. Native-app and browser controls were unavailable in CUA, so full keyboard-only completion is not claimed.",
+    "Contract tested with an injected registration mock. This browser does not supply a native ChatGPT WebMCP registry; no claim of native integration verification.",
+    "Authored feedback responds to selected reasons; it does not automatically assess free prose. No learner trial has been conducted."
+  ],
+  "files": {
+    "dist/app.js": "dae859874e9fb0b7b96cef55c04882c11be1248e0307d781d0d739039c72c8f2",
+    "dist/content.js": "1822ec1c715f9892ca348a57c3d2faaaf1e98dfd26ac73d7ffe99c6e0da5e44d",
+    "dist/index.html": "9ced2b1370790387f26663d7db675be78b902b98a17f0d03b0de82114e1beba4",
+    "dist/rehearsal-prompt.txt": "565f6139ff9a19608e7c6f7f9eacd0599ed33653bd6831f3d1a25032547dd3f1",
+    "dist/styles.css": "629f43e75432da551fdf0899f83df4dcb396b507ce78afca7a25943cb4e49a13",
+    "dist/tokens.css": "bd7358915d5cb359835cd4f5720e06d9243cb2bb6e5c2d5ddb39f37894454cc1",
+    "dist/webmcp.js": "dc080eaa2fbdf7afc563d1bf8d4601725bf9a4d2f6fb772f613f938aec8fe13b"
+  },
+  "manuscript_changed": false,
+  "deployed": false,
+  "dependencies_added": false,
+  "user_messages": {
+    "approval": {
+      "window": "01a10739-b5cd-7c03-8198-f920f9619883",
+      "item": "271979035"
+    },
+    "quickly_clarification": {
+      "window": "01a10739-b5cd-7c03-8198-f920f9619883",
+      "item": "520303230"
+    },
+    "verb_comparison": {
+      "window": "01a10739-b5cd-7c03-8198-f920f9619883",
+      "item": "61247104"
+    }
+  },
+  "updated_at": "2026-10-04T15:43:50.772977+00:00",
+  "opening_revision": "At Brett’s request, start with the traditional dictionary’s three labels and ask Does before change category? Compare the category changes with one preposition allowing different complement patterns. Labels summarize Chapter 4; they are not presented as a quotation from a particular dictionary.",
+  "verb_comparison_revision": "Brett requested one verb with all three patterns. Replaced reads/know pairs with I know your name (NP), I know that you study grammar (clause), and I know (no complement). NP and clause examples are from Chapter 5; the complementless reply and its flat-tyre context are from the Oxford Advanced Learner’s Dictionary know entry, sense 1. Source link, feedback, annotation, and exports updated."
+}

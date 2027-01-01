@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-10-04T15:43:34.561Z",
+  "examples": [
+    {
+      "text": "I know your name.",
+      "focus": "know",
+      "note": "NP complement"
+    },
+    {
+      "text": "I know that you study grammar.",
+      "focus": "know",
+      "note": "Clause complement"
+    },
+    {
+      "text": "I know.",
+      "focus": "know",
+      "note": "No complement"
+    }
+  ],
+  "chapterSource": "chapters/05 Verbs, tense, and aspect.tex; ex:know-comps",
+  "dictionarySource": {
+    "url": "https://www.oxfordlearnersdictionaries.com/definition/english/know_1",
+    "sense": 1,
+    "excerpt": "‘You've got a flat tyre.’ ‘I know.’",
+    "verifiedThrough": "Primary dictionary entry read using web tool"
+  },
+  "sameVerbAllThree": true,
+  "oldComparisonAbsent": true,
+  "sourceLinkRendered": true,
+  "promptAligned": true,
+  "copyIncludesContext": true,
+  "restoration": true,
+  "widthsWithoutOverflow": [
+    390,
+    320
+  ],
+  "runtimeErrors": [],
+  "simulatedInput": true
+}

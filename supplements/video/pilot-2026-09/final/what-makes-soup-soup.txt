@@ -1,0 +1,27 @@
+And we'll start with a question that might seem simple at first, but will challenge us to think more deeply: What makes soup soup?
+
+It seems like a silly, irrelevant, and trivially easy question, at least until you try to answer it. What's the difference between tea and soup, sauce and soup, porridge and soup, stew and soup, juice and soup? Don't forget that there's gazpacho, salmorejo, cucumber soup, and other cold soups.
+
+This isn't special to soup. Most things, when you start looking at examples and counter-examples, turn out to be really hard to pin down. The problem is that we try to define things by picking out necessary and sufficient conditions.
+
+In both philosophical and scientific circles we find the concept of necessary and sufficient conditions. A necessary condition must be present for acceptance; a sufficient condition, if present, guarantees acceptance. In other words, when we say a condition is necessary and sufficient for a word to be categorized as a noun, we mean that the word can't be a noun unless it possesses characteristic A, and that if characteristic A is present, the word is definitely a noun.
+
+A clear and straightforward example of this is the concept of even numbers in mathematics. An integer is an even number if dividing it by two results in another integer. This is both a necessary and sufficient condition for an integer to be even. No even number exists that is not divisible by two in this way, making it a necessary condition. And any such number is always even, making it a sufficient condition.
+
+There's a psychological qualification here. Research suggests that some numbers are processed as more typical examples of odd or even numbers than others. That concerns how people think about numbers; the mathematical definition remains categorical.
+
+So, from philosophical abstractions to mathematical certainties, necessary and sufficient conditions often frame our understanding of concepts.
+
+But when we come to language and its components, definitions that use necessary and sufficient conditions tend to fail. Let's say you defined a noun as “a word that denotes a person, place, or thing” and you defined a verb as “an action word.” Take a moment to think about what kind of word could be more of an action word than the word “action.” And then think about whether “action” is a verb or a noun. Here's a hint: check a dictionary. Pause here if you'd like to try it.
+
+To be clear, “action” is usually a noun, but it's also a verb. For example: “We need to action these tasks before the end of the day.” Or perhaps it would be better to say that there are two words pronounced “action,” the more common one being a noun and the relatively rare one being a verb.
+
+But it's not just “action.” Consider the definition of “violation.” It's a noun, and it's an action. The same is true of many nouns, from “blow” to “cue” and “signal” to “sin.” They are defined using the phrase “the action of,” so this pretty much destroys the very common idea that a noun is a person, place, or thing and a verb is an action word. Nouns can be action words too.
+
+Our goal is not only to affirm the rule but also to look for counter-examples, situations where the rule fails. This is just as important with the definitions of linguistic concepts. A definition that either includes non-members or excludes members is not a good definition. If we're assessing “an action word” as a definition for a verb, we need to consider both affirming and contradicting evidence.
+
+For example, we can check whether the word “run” is an “action word.” It is. And whether it is a verb. It is. On the other hand, we also need to look for contradicting evidence such as words that are considered “action words” but are not verbs, like “action,” or “run” in the sentence “I went for a run.” And words like “exist” and “sense,” which are not necessarily perceived as “action words,” can be verbs.
+
+As language teachers, we use categories like “noun” and “verb” a lot. But categorizing words is a tool, not the end goal. The purpose of categorizing is to be able to make general statements about the world or, in our case, about language.
+
+Here's why this matters: the wrong categories lead to more “rules” and more “exceptions” than you need. Having the right categories means you can say more with less, and this makes life easier for you and for your students.

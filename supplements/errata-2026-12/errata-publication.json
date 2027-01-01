@@ -1,0 +1,35 @@
+{
+  "published_at": "2026-12-03T19:07:13.641434+00:00",
+  "approved_by": "Brett, 2026-12-03 (\"All 12 (Recommended)\")",
+  "website_repo": "BrettRey/brettreynolds.github.io",
+  "commit": "bc051afb",
+  "payload": [
+    "language-landscapes/errata/index.html"
+  ],
+  "pages_build": "built bc051afb",
+  "live_url": "https://brettreynolds.ca/language-landscapes/errata/",
+  "live_sha256": "31d60bfe96959cc6d1f890ec1a18f91c9b5f228ceba7d213cee4b2ea6d181b82",
+  "live_equals_commit": true,
+  "anchors": [
+    "p1-objectives",
+    "p9-converse",
+    "p9-counting",
+    "p21-converses",
+    "p33-word-salad",
+    "p34-chomsky-quote",
+    "p34-kallini",
+    "p40-biases",
+    "p297-guessing",
+    "p419-recursion",
+    "p420-36b",
+    "p438-pled"
+  ],
+  "paperhive": {
+    "document": "https://paperhive.org/documents/items/RQoNF1JI8sA3",
+    "channel": "Public channel",
+    "account": "Brett Reynolds (logged in by Brett)",
+    "comments_posted": 12,
+    "discussions_after": 15,
+    "texts": "paperhive-comments.md (p. 9 counting and p. 419 bodies end \"Full text:\"/\"Replacement paragraph:\" instead of \"Details:\"; p. 34 Kallini anchor starts at \"the success\")"
+  }
+}

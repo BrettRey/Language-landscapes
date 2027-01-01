@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-10-04T15:16:24.994Z",
+  "heading": "Does before change category?",
+  "dictionaryLabels": [
+    "Preposition",
+    "Subordinating conjunction",
+    "Adverb"
+  ],
+  "quicklyBaselineRetained": true,
+  "draftRestoration": true,
+  "widthsWithoutOverflow": [
+    390,
+    320
+  ],
+  "promptAligned": true,
+  "runtimeErrors": [],
+  "source": "Chapter 4 introduction and sec:likebefore; labels are a summary of the traditional dictionary account, not a quotation from a specific dictionary."
+}

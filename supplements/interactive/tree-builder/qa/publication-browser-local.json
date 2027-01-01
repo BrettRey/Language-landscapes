@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-10-04T16:41:47.808Z",
+  "url": "http://127.0.0.1:60356/",
+  "checks": [
+    "Six word categories, with N and V and no subclass palette entries",
+    "Legacy saved tree, undo, redo, hints, worked answer, and canvas height survive migration",
+    "Migrated undo and redo restore the corresponding analyses",
+    "All four worked trees render with simplified labels",
+    "Book navigation and mobile page width verified"
+  ],
+  "errors": []
+}

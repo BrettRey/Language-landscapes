@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-10-04T15:01:39.224Z",
+  "checks": [
+    "Keyboard: radios, evidence attachment, written draft and feedback; native select values configured through the select API",
+    "Keyboard journey from prediction through reveal, revision and comparison completed without pointer interaction",
+    "Reset dialog supports keyboard dismissal without losing the case",
+    "Mock WebMCP contract: four tools register, valid inputs update the visible state, invalid and out-of-order inputs leave records intact"
+  ],
+  "nativeWebMCP": false,
+  "keyboardLimitation": "Three native select menus were configured using the select API. Headless Chromium ignored keyboard selection even for an isolated bare select. Native-app and browser controls were unavailable in CUA, so full keyboard-only completion is not claimed.",
+  "webmcpValidation": "Contract tested with an injected registration mock. This browser does not supply a native ChatGPT WebMCP registry; no claim of native integration verification."
+}

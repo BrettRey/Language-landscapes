@@ -1,0 +1,407 @@
+[
+  {
+    "start": 0,
+    "kind": "opening",
+    "title": "What makes soup soup?",
+    "section": "The question",
+    "phase": 0,
+    "id": "01-opening",
+    "end": 10.2
+  },
+  {
+    "start": 10.2,
+    "kind": "question",
+    "title": "What makes soup soup?",
+    "section": "The question",
+    "phase": 0,
+    "id": "02-question",
+    "end": 17.2
+  },
+  {
+    "start": 17.2,
+    "kind": "comparison",
+    "title": "What’s the difference?",
+    "section": "Soup",
+    "phase": 0,
+    "id": "03-comparison",
+    "end": 19.5
+  },
+  {
+    "start": 19.5,
+    "kind": "comparison",
+    "title": "What’s the difference?",
+    "section": "Soup",
+    "phase": 1,
+    "id": "04-comparison",
+    "end": 20.38
+  },
+  {
+    "start": 20.38,
+    "kind": "comparison",
+    "title": "What’s the difference?",
+    "section": "Soup",
+    "phase": 2,
+    "id": "05-comparison",
+    "end": 21.78
+  },
+  {
+    "start": 21.78,
+    "kind": "comparison",
+    "title": "What’s the difference?",
+    "section": "Soup",
+    "phase": 3,
+    "id": "06-comparison",
+    "end": 22.76
+  },
+  {
+    "start": 22.76,
+    "kind": "comparison",
+    "title": "What’s the difference?",
+    "section": "Soup",
+    "phase": 4,
+    "id": "07-comparison",
+    "end": 24.84
+  },
+  {
+    "start": 24.84,
+    "kind": "cold",
+    "title": "Cold soups belong too",
+    "section": "Soup",
+    "phase": 0,
+    "id": "08-cold",
+    "end": 27.17
+  },
+  {
+    "start": 27.17,
+    "kind": "cold",
+    "title": "Cold soups belong too",
+    "section": "Soup",
+    "phase": 1,
+    "id": "09-cold",
+    "end": 28.01
+  },
+  {
+    "start": 28.01,
+    "kind": "cold",
+    "title": "Cold soups belong too",
+    "section": "Soup",
+    "phase": 2,
+    "id": "10-cold",
+    "end": 30.84
+  },
+  {
+    "start": 30.84,
+    "kind": "hot-rule",
+    "title": "Test the proposed rule",
+    "section": "Soup",
+    "phase": 0,
+    "id": "11-hot-rule",
+    "end": 45.64
+  },
+  {
+    "start": 45.64,
+    "kind": "conditions",
+    "title": "Necessary and sufficient conditions",
+    "section": "Conditions",
+    "phase": 0,
+    "id": "12-conditions",
+    "end": 52.97
+  },
+  {
+    "start": 52.97,
+    "kind": "conditions",
+    "title": "Keep the two directions distinct",
+    "section": "Conditions",
+    "phase": 1,
+    "id": "13-conditions",
+    "end": 56.6
+  },
+  {
+    "start": 56.6,
+    "kind": "conditions",
+    "title": "Keep the two directions distinct",
+    "section": "Conditions",
+    "phase": 2,
+    "id": "14-conditions",
+    "end": 62.48
+  },
+  {
+    "start": 62.48,
+    "kind": "noun-conditions",
+    "title": "What would the definition require?",
+    "section": "Conditions",
+    "phase": 1,
+    "id": "15-noun-conditions",
+    "end": 73.79
+  },
+  {
+    "start": 73.79,
+    "kind": "noun-conditions",
+    "title": "What would the definition require?",
+    "section": "Conditions",
+    "phase": 2,
+    "id": "16-noun-conditions",
+    "end": 81.86
+  },
+  {
+    "start": 81.86,
+    "kind": "even",
+    "title": "Even numbers",
+    "section": "Conditions",
+    "phase": 0,
+    "id": "17-even",
+    "end": 99.96
+  },
+  {
+    "start": 99.96,
+    "kind": "even",
+    "title": "Even numbers",
+    "section": "Conditions",
+    "phase": 1,
+    "id": "18-even",
+    "end": 107.8
+  },
+  {
+    "start": 107.8,
+    "kind": "even",
+    "title": "Even numbers",
+    "section": "Conditions",
+    "phase": 2,
+    "id": "19-even",
+    "end": 114.12
+  },
+  {
+    "start": 114.12,
+    "kind": "typicality",
+    "title": "A psychological qualification",
+    "section": "Conditions",
+    "phase": 0,
+    "id": "20-typicality",
+    "end": 132.88
+  },
+  {
+    "start": 132.88,
+    "kind": "conditions",
+    "title": "Necessary and sufficient conditions",
+    "section": "Conditions",
+    "phase": 2,
+    "id": "21-conditions",
+    "end": 142.52
+  },
+  {
+    "start": 142.52,
+    "kind": "definitions",
+    "title": "Definitions to test",
+    "section": "Word categories",
+    "phase": 0,
+    "id": "22-definitions",
+    "end": 161.72
+  },
+  {
+    "start": 161.72,
+    "kind": "action-question",
+    "title": "Which category?",
+    "section": "Word categories",
+    "phase": 0,
+    "id": "23-action-question",
+    "end": 172.6
+  },
+  {
+    "start": 172.6,
+    "kind": "action-question",
+    "title": "Which category?",
+    "section": "Word categories",
+    "phase": 1,
+    "id": "24-action-question",
+    "end": 178.44
+  },
+  {
+    "start": 178.44,
+    "kind": "action-uses",
+    "title": "Two uses of action",
+    "section": "Word categories",
+    "phase": 0,
+    "id": "25-action-uses",
+    "end": 181.85
+  },
+  {
+    "start": 181.85,
+    "kind": "action-uses",
+    "title": "Two uses of action",
+    "section": "Word categories",
+    "phase": 1,
+    "id": "26-action-uses",
+    "end": 185.02
+  },
+  {
+    "start": 185.02,
+    "kind": "action-uses",
+    "title": "Two uses of action",
+    "section": "Word categories",
+    "phase": 2,
+    "id": "27-action-uses",
+    "end": 189.28
+  },
+  {
+    "start": 189.28,
+    "kind": "action-uses",
+    "title": "Two uses of action",
+    "section": "Word categories",
+    "phase": 3,
+    "id": "28-action-uses",
+    "end": 201.8
+  },
+  {
+    "start": 201.8,
+    "kind": "violation",
+    "title": "A noun can denote an action",
+    "section": "Counter-examples",
+    "phase": 0,
+    "id": "29-violation",
+    "end": 207.2
+  },
+  {
+    "start": 207.2,
+    "kind": "other-nouns",
+    "title": "Other nouns with action meanings",
+    "section": "Counter-examples",
+    "phase": 0,
+    "id": "30-other-nouns",
+    "end": 210.77
+  },
+  {
+    "start": 210.77,
+    "kind": "other-nouns",
+    "title": "Other nouns with action meanings",
+    "section": "Counter-examples",
+    "phase": 1,
+    "id": "31-other-nouns",
+    "end": 211.79
+  },
+  {
+    "start": 211.79,
+    "kind": "other-nouns",
+    "title": "Other nouns with action meanings",
+    "section": "Counter-examples",
+    "phase": 2,
+    "id": "32-other-nouns",
+    "end": 212.2
+  },
+  {
+    "start": 212.2,
+    "kind": "other-nouns",
+    "title": "Other nouns with action meanings",
+    "section": "Counter-examples",
+    "phase": 3,
+    "id": "33-other-nouns",
+    "end": 213.02
+  },
+  {
+    "start": 213.02,
+    "kind": "action-rule",
+    "title": "Test the proposed definition",
+    "section": "Counter-examples",
+    "phase": 0,
+    "id": "34-action-rule",
+    "end": 228.58
+  },
+  {
+    "start": 228.58,
+    "kind": "method",
+    "title": "Look for a counter-example",
+    "section": "The method",
+    "phase": 0,
+    "id": "35-method",
+    "end": 241.71
+  },
+  {
+    "start": 241.71,
+    "kind": "failures",
+    "title": "Two ways a definition can fail",
+    "section": "The method",
+    "phase": 0,
+    "id": "36-failures",
+    "end": 256.46
+  },
+  {
+    "start": 256.46,
+    "kind": "run-positive",
+    "title": "Check the proposed definition",
+    "section": "Apply the method",
+    "phase": 0,
+    "id": "37-run-positive",
+    "end": 267.18
+  },
+  {
+    "start": 267.18,
+    "kind": "run-counter",
+    "title": "Read the word in its context",
+    "section": "Apply the method",
+    "phase": 0,
+    "id": "38-run-counter",
+    "end": 280.62
+  },
+  {
+    "start": 280.62,
+    "kind": "exist-sense",
+    "title": "Check the other direction too",
+    "section": "Apply the method",
+    "phase": 0,
+    "id": "39-exist-sense",
+    "end": 289.02
+  },
+  {
+    "start": 289.02,
+    "kind": "categories",
+    "title": "Why teachers use categories",
+    "section": "Teaching",
+    "phase": 0,
+    "id": "40-categories",
+    "end": 293.81
+  },
+  {
+    "start": 293.81,
+    "kind": "categories",
+    "title": "Why teachers use categories",
+    "section": "Teaching",
+    "phase": 1,
+    "id": "41-categories",
+    "end": 299.42
+  },
+  {
+    "start": 299.42,
+    "kind": "categories",
+    "title": "Why teachers use categories",
+    "section": "Teaching",
+    "phase": 2,
+    "id": "42-categories",
+    "end": 307.54
+  },
+  {
+    "start": 307.54,
+    "kind": "rules",
+    "title": "The wrong categories create more work",
+    "section": "Teaching",
+    "phase": 0,
+    "id": "43-rules",
+    "end": 315.9
+  },
+  {
+    "start": 315.9,
+    "kind": "closing",
+    "title": "Having the right categories",
+    "section": "Teaching",
+    "phase": 0,
+    "id": "44-closing",
+    "end": 324.66
+  },
+  {
+    "start": 324.66,
+    "kind": "end",
+    "title": "Continue with Chapter 1",
+    "section": "Keep reading",
+    "phase": 0,
+    "id": "45-end",
+    "end": 327.66
+  }
+]

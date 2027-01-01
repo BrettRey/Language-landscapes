@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600"><rect width="1600" height="1600" fill="#faf7f1"/><style>text{font-family:Georgia,serif;fill:#1a1a1a}.label{font-size:21px;fill:#6b6b6b}.title{font-size:32px}.body{font-size:27px}.small{font-size:23px}.mention{font-style:italic}.rule{stroke:#e0d9cc;stroke-width:2}</style><text x="48" y="50" font-size="32">Language Landscapes · proposed teaching frames</text><text x="48" y="84" class="label">Layout sketches for review. Presenter photograph and final video are not generated.</text>
+<rect x="48" y="120" width="728" height="404" fill="#fffdf8" stroke="#e0d9cc" stroke-width="2"/>
+<text x="74" y="156" class="label">01 · Soup counter-example</text>
+<text x="74" y="201" class="title">Test the proposed rule</text>
+<line x1="74" y1="222" x2="750" y2="222" class="rule"/>
+<text x="82" y="280" class="body">“Soup must be hot.”</text>
+<text x="82" y="344" class="mention body">Gazpacho</text>
+<text x="380" y="344" class="body">Served cold</text>
+<text x="82" y="402" class="body">Still soup</text>
+<path d="M285 381 L298 394 L324 363" fill="none" stroke="#1B9E77" stroke-width="4"/>
+<text x="82" y="470" class="small">The proposed rule excludes a member.</text>
+<rect x="824" y="120" width="728" height="404" fill="#fffdf8" stroke="#e0d9cc" stroke-width="2"/>
+<text x="850" y="156" class="label">02 · Necessary and sufficient</text>
+<text x="850" y="201" class="title">Keep the two directions distinct</text>
+<line x1="850" y1="222" x2="1526" y2="222" class="rule"/>
+<text x="858" y="280" class="body">Necessary</text>
+<text x="858" y="322" class="body">Membership → property</text>
+<text x="858" y="394" class="body">Sufficient</text>
+<text x="858" y="436" class="body">Property → membership</text>
+<text x="858" y="492" class="small">A definition needs both directions.</text>
+<rect x="48" y="560" width="728" height="404" fill="#fffdf8" stroke="#e0d9cc" stroke-width="2"/>
+<text x="74" y="596" class="label">03 · A noun can denote an action</text>
+<text x="74" y="641" class="title">The action meaning is not enough</text>
+<line x1="74" y1="662" x2="750" y2="662" class="rule"/>
+<text x="82" y="725" class="mention title">violation</text>
+<text x="82" y="790" class="body">Noun</text>
+<text x="340" y="790" class="body">Denotes an action</text>
+<text x="82" y="862" class="small">This is a counter-example to</text>
+<text x="82" y="904" class="body">“Every action word is a verb.”</text>
+<rect x="824" y="560" width="728" height="404" fill="#fffdf8" stroke="#e0d9cc" stroke-width="2"/>
+<text x="850" y="596" class="label">04 · Read the word in its context</text>
+<text x="850" y="641" class="title mention">I went for a <tspan text-decoration="underline">run</tspan>.</text>
+<line x1="850" y1="662" x2="1526" y2="662" class="rule"/>
+<text x="858" y="726" class="body">run: noun</text>
+<text x="858" y="790" class="small">An action meaning does not establish</text>
+<text x="858" y="824" class="small">the word class.</text>
+<text x="858" y="904" class="small">Look for the case a definition gets wrong.</text>
+<text x="48" y="1024" class="label">Draft for storyboard review · exact wording and timing remain governed by storyboard.md</text>
+</svg>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Landscapes · Ch. 3 · Categories and functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Language Landscapes design tokens (supplements/design/tokens.css) */
+:root {
+  --ll-cream: #faf7f1;
+  --ll-cream2: #fffdf8;
+  --ll-ink: #1a1a1a;
+  --ll-muted: #6b6b6b;
+  --ll-hairline: #e0d9cc;
+  --ll-maroon: #800020;
+  --ll-green: #1b9e77;   /* categories */
+  --ll-orange: #d95f02;  /* functions */
+  --ll-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ll-cream);
+  color: var(--ll-ink);
+  font-family: var(--ll-serif);
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: var(--ll-maroon); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+.slide {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  padding: 4.5vh 6.5vw 7vh;
+  flex-direction: column;
+  font-size: clamp(14px, 2.35vmin, 24px);
+  overflow: hidden;
+}
+.slide.active { display: flex; }
+
+h1, h2 {
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.35em;
+}
+h2 {
+  font-size: 1.7em;
+  border-bottom: 1px solid var(--ll-hairline);
+  padding-bottom: 0.2em;
+}
+.h2sub { font-size: 0.55em; color: var(--ll-muted); letter-spacing: 0.06em; }
+.kicker {
+  font-variant: small-caps;
+  letter-spacing: 0.14em;
+  color: var(--ll-maroon);
+  font-size: 0.85em;
+  margin-bottom: 0.4em;
+}
+.content { flex: 1 1 auto; min-height: 0; }
+.dense .content { font-size: 0.82em; }
+
+ul { margin: 0.35em 0; padding-left: 1.15em; }
+li { margin: 0.4em 0; }
+ol { margin: 0.35em 0; padding-left: 1.4em; }
+ol li { margin: 0.5em 0; }
+
+i b, b i { font-weight: 600; }
+.sc { font-variant: small-caps; letter-spacing: 0.03em; }
+.cat { color: var(--ll-green); font-variant: small-caps; letter-spacing: 0.02em; }
+.fn  { color: var(--ll-orange); font-variant: small-caps; letter-spacing: 0.02em; }
+.cat i, .fn i { font-variant: normal; }
+.muted { color: var(--ll-muted); }
+
+blockquote {
+  margin: 0.6em 0;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 1px solid var(--ll-maroon);
+}
+.attrib {
+  display: block;
+  text-align: right;
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--ll-muted);
+  font-size: 0.85em;
+}
+.legend, .anchor {
+  border: 1px solid var(--ll-hairline);
+  background: var(--ll-cream2);
+  padding: 0.5em 0.9em;
+  margin: 0.7em 0 0.2em;
+}
+.cols { display: flex; gap: 2.2vw; }
+.col { flex: 1 1 0; min-width: 0; }
+.col h3 {
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.2em;
+  font-size: 1.05em;
+  border-bottom: 1px solid var(--ll-hairline);
+  padding-bottom: 0.15em;
+}
+
+table { border-collapse: collapse; width: 100%; margin: 0.5em 0; }
+th, td { text-align: left; vertical-align: top; padding: 0.3em 0.7em 0.3em 0; }
+thead th {
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--ll-ink);
+}
+table { border-top: 1px solid var(--ll-ink); border-bottom: 1px solid var(--ll-ink); }
+tbody tr + tr td { border-top: 1px solid var(--ll-hairline); }
+
+table.proj { border: none; width: auto; margin: 0.6em auto; }
+.proj td { text-align: center; padding: 0.02em 0.8em; border: none !important; }
+.proj .bar { color: var(--ll-muted); font-size: 0.8em; line-height: 1; }
+
+.titleblock { margin: auto 0; }
+.titleblock .booktitle {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  font-size: 1.25em;
+  margin-top: 1.1em;
+}
+.titleblock .rule { border-top: 1px solid var(--ll-hairline); margin: 1.1em 0; max-width: 22em; }
+h1 { font-size: 2.6em; line-height: 1.15; max-width: 15em; }
+
+.notes {
+  display: none;
+  margin-top: auto;
+  border-top: 1px solid var(--ll-hairline);
+  padding-top: 0.45em;
+  font-size: 0.72em;
+  color: #3d3d3d;
+}
+.notes::before {
+  content: "Notes";
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  color: var(--ll-maroon);
+  margin-right: 0.7em;
+}
+body.show-notes .notes { display: block; }
+
+.chrome {
+  position: fixed;
+  bottom: 1.4vh;
+  font-size: 12px;
+  color: var(--ll-muted);
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+.brand { left: 2vw; }
+.counter { right: 2vw; font-variant: normal; letter-spacing: 0.05em; }
+.hint { font-size: 0.7em; color: var(--ll-muted); margin-top: 1.6em; }
+.footerline {
+  border-top: 1px solid var(--ll-hairline);
+  margin-top: 0.8em;
+  padding-top: 0.5em;
+  font-size: 0.68em;
+  color: var(--ll-muted);
+}
+
+@page { size: 11in 8.5in; margin: 0; }
+@media print {
+  body { background: var(--ll-cream); }
+  .slide {
+    display: flex !important;
+    width: 11in;
+    height: 8.5in;
+    padding: 0.55in 0.8in;
+    page-break-after: always;
+    break-after: page;
+    font-size: 13.5pt;
+  }
+  .chrome, .hint { display: none !important; }
+  .notes { display: none !important; }
+}
+u { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+i .br { font-style: normal; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Title -->
+<section class="slide">
+  <div class="content titleblock">
+    <div class="kicker">Chapter 3</div>
+    <h1>Categories and functions: An overview</h1>
+    <div class="rule"></div>
+    <div class="booktitle">Language Landscapes</div>
+    <div><i>The ESL teacher&rsquo;s guide to how English works</i></div>
+    <div style="margin-top:0.9em;">Brett Reynolds</div>
+    <div class="muted" style="margin-top:0.4em;">Textbooks in Language Sciences 19 · CC BY 4.0</div>
+    <div class="hint">&#8592; &#8594; or click to navigate · S toggles speaker notes · print for PDF</div>
+  </div>
+  <div class="notes">Pilot instructor deck for Chapter 3. Arrow keys or click to navigate, S toggles these notes, and browser print gives a clean landscape PDF. The book is free to download at https://langsci-press.org/catalog/book/555.</div>
+</section>
+
+<!-- 2 · Learning objectives -->
+<section class="slide">
+  <h2>Learning objectives</h2>
+  <div class="content">
+    <ul>
+      <li>Explain the many-to-many relationship between grammatical categories and syntactic functions</li>
+      <li>Distinguish between lexical categories (nouns, verbs, adjectives, etc.) and phrasal categories (NPs, VPs, AdjPs, etc.)</li>
+      <li>Identify the main syntactic functions: head, subject, modifier, determiner, complement, and object</li>
+      <li>Apply diagnostic tests to distinguish adjectives from other lexical categories</li>
+      <li>Recognize and analyse adjective phrases in various syntactic contexts</li>
+      <li>Differentiate between pronouns, determinatives, and adjectives based on their grammatical properties</li>
+      <li>Understand how definiteness works in English noun phrases</li>
+      <li>Use category and function terminology accurately in grammatical analysis</li>
+    </ul>
+  </div>
+  <div class="notes">These are the chapter&rsquo;s objectives, verbatim. The spine of the hour is the first one: the many-to-many relationship between categories and functions. Everything else on the list is that idea applied to particular corners of English.</div>
+</section>
+
+<!-- 3 · Categories and functions -->
+<section class="slide">
+  <h2>Categories and functions</h2>
+  <div class="content">
+    <blockquote>&ldquo;While roses and peonies are different types (or <span class="cat">categories</span>) of plants, their stems serve a similar <span class="fn">function</span>: transporting nutrients and providing support.&rdquo;</blockquote>
+    <ul>
+      <li>A <span class="cat">category</span> is what a word or phrase is. It can often be identified out of context: see <i>happy</i> and you can call it an adjective; the dictionary will say so.</li>
+      <li>A <span class="fn">function</span> is relational: what a phrase is up to in one particular sentence. &ldquo;A dictionary can tell you what a word is, but not what it is up to.&rdquo;</li>
+    </ul>
+    <div class="legend">Colour code for this deck: <span class="cat">category</span> terms in green · <span class="fn">function</span> terms in orange</div>
+  </div>
+  <div class="notes">The chapter opens in the author&rsquo;s garden. Stems support and transport; roots absorb and also support; wood repurposed as mulch now suppresses weeds. One category, many functions, and one function served by many categories. The chapter&rsquo;s check-in questions work as warm-ups: in the garden metaphor, what do stems represent in language? Can you think of a word that serves different functions in different sentences?</div>
+</section>
+
+<!-- 4 · Many-to-many -->
+<section class="slide">
+  <h2>Many-to-many, not one-to-one</h2>
+  <div class="content">
+    <p style="margin:0.3em 0;"><i>The big blue book of grammar and punctuation</i> (Straus 2014):</p>
+    <ul>
+      <li>&ldquo;A noun is a word or set of words for a person, place, thing, or idea&rdquo; (p.&nbsp;1)</li>
+      <li>&ldquo;An adjective is a word or set of words that modifies (i.e., describes) a noun or pronoun&rdquo; (p.&nbsp;15)</li>
+      <li>Its examples: <i>That is a cute puppy.</i> · <i>She likes a high school senior.</i></li>
+    </ul>
+    <p>A high school is a place, so the definition makes <i>high school</i> a noun; the example calls it an adjective. Same trouble with <i>the Trudeau government</i>. &ldquo;In fact, both <i>high school</i> and <i>Trudeau</i> are just nouns, full stop.&rdquo;</p>
+    <blockquote>&ldquo;Claiming that a noun &lsquo;functions as an adjective&rsquo; is a category mistake: <span class="cat">adjective</span> is not a function.&rdquo;</blockquote>
+    <p>Nouns function as modifiers constantly: <i>soccer ball</i> · <i>health care</i> · <i>climate change</i> · <i>credit card</i> · <i>heart attack</i> · <i>stock market</i></p>
+  </div>
+  <div class="notes">The chapter&rsquo;s verdict: &ldquo;almost all categories perform multiple functions, and almost all functions can be performed by more than one category.&rdquo; Its garden version of the point: saying a noun &ldquo;functions as an adjective&rdquo; is like saying the woody stem of a rhododendron is &ldquo;functioning as a rose stem&rdquo;. Stems function as supports; only a rose stem functions as a rose stem.</div>
+</section>
+
+<!-- 5 · Categories: lexical and phrasal -->
+<section class="slide">
+  <h2><span class="cat">Categories</span>: lexical and phrasal</h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;Lexical categories contain individual words&rdquo;: nouns, verbs, adjectives, pronouns (a kind of noun), determinatives, prepositions, adverbs, coordinators, subordinators.</li>
+      <li>Each has a related phrasal category, and the clause is headed by a VP:</li>
+    </ul>
+    <table class="proj">
+      <tr><td></td><td>Clause</td><td></td><td></td><td></td><td></td></tr>
+      <tr class="bar"><td></td><td class="bar">&#9474;</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>NP</td><td>VP</td><td>AdjP</td><td>DP</td><td>AdvP</td><td>PP</td></tr>
+      <tr class="bar"><td class="bar">&#9474;</td><td class="bar">&#9474;</td><td class="bar">&#9474;</td><td class="bar">&#9474;</td><td class="bar">&#9474;</td><td class="bar">&#9474;</td></tr>
+      <tr><td>Noun</td><td>Verb</td><td>Adjective</td><td>Determinative</td><td>Adverb</td><td>Preposition</td></tr>
+    </table>
+    <ul>
+      <li>All a phrase needs is a head word: <i>go to school</i> is a VP, but so is <i>go</i> in <i>please, go</i>. NPs run from <i>all the very interesting people who I met yesterday</i> down to one-word <i>they</i> or <i>water</i>.</li>
+    </ul>
+  </div>
+  <div class="notes">On ambiguity: the verb <i>walk</i> and the noun <i>walk</i> are different words, belonging to different lexical categories; sometimes we simply lack the context to say which one we have. What we do know is that <i>walk</i> is not an adjective, adverb, or preposition. Interjections are the one lexical category the book doesn&rsquo;t take up.</div>
+</section>
+
+<!-- 6 · Functions: Head and Dependent -->
+<section class="slide">
+  <h2><span class="fn">Functions</span>: Head and Dependent</h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;Syntactic functions (or just functions) are broadly split into Head and Dependent.&rdquo;</li>
+      <li><span class="fn">Head</span>: &ldquo;the function of the most important element in a phrase&rdquo;. Every phrase has one, often as its only element: in <i>rain fell</i>, the subject NP is just the head noun <i>rain</i>, and the VP just the head verb <i>fell</i>.</li>
+      <li><span class="fn">Dependent</span>: &ldquo;any element in the structure of a phrase or clause other than the head&rdquo;:
+        <ul>
+          <li><i><u>the</u> <u>best</u> kind</i> (NP headed by <i>kind</i>, two dependents)</li>
+          <li><i>won <u>an award</u></i> (VP headed by <i>won</i>, one dependent)</li>
+          <li><i><u>more</u> important</i> (AdjP headed by <i>important</i>, one dependent)</li>
+        </ul>
+      </li>
+      <li>Kinds of dependent: <span class="fn">subject</span>, <span class="fn">determiner</span>, <span class="fn">modifier</span>, <span class="fn">complement</span>, and a special kind of complement, <span class="fn">object</span>.</li>
+      <li>Shorthand: H, Dep, Subj, Det, Mod, Comp, Obj.</li>
+    </ul>
+  </div>
+  <div class="notes">The phrase is almost always named after the lexical category of its head: an AdjP has an adjective as its head. Warn students that the function definitions lean on terms still to come; the chapter says so itself and invites a second pass once the pieces are in place.</div>
+</section>
+
+<!-- 7 · Subject -->
+<section class="slide">
+  <h2><span class="fn">Subject</span> <span class="h2sub">· a type of Dependent</span></h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;The subject typically functions as the topic of the clause and is syntactically a dependent of the VP in a clause.&rdquo;</li>
+      <li>Usually precedes the VP in declarative clauses: <i><u>A sunny day</u> should be savoured.</i></li>
+      <li>In questions with subject&ndash;auxiliary inversion, it follows the auxiliary: <i>Could <u>they</u> be right?</i></li>
+      <li>Agrees with the verb in person and number: <i>I like it</i> vs <i>She like<u>s</u> it.</i></li>
+      <li>&ldquo;While typically an NP, subjects can also be clauses, VPs, or even preposition phrases (PPs)&rdquo;.</li>
+    </ul>
+  </div>
+  <div class="notes">Semantically, the subject often denotes the agent in active sentences, but the chapter is careful to say this is not universally the case. The agreement test is the most usable one in a classroom: swap the subject and watch what happens to the present-tense verb.</div>
+</section>
+
+<!-- 8 · Determiner -->
+<section class="slide">
+  <h2><span class="fn">Determiner</span> <span class="h2sub">· a type of Dependent</span></h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;Determiners are found only in NPs.&rdquo; A head noun never has more than one: <i>*my the class.</i></li>
+      <li>Usually determinative phrases (DPs) or possessive NPs: <i>the</i> · <i>almost all</i> · <i>some</i> · <i>each</i> · <i>my</i> · <i>Brett&rsquo;s</i></li>
+      <li>&ldquo;A singular countable noun needs a determiner to form an NP&rdquo;: <i>I need a/the/each/every pen</i>, but <i>*I need pen.</i></li>
+      <li>Determiners come before modifiers in the NP: <i><u>the</u> Trudeau government.</i></li>
+    </ul>
+    <div class="anchor">
+      &ldquo;<span class="fn">Determin<i>er</i></span> and <span class="fn">modifi<i>er</i></span> are syntactic functions. The <i>-er</i> tells you it&rsquo;s a function.&rdquo;<br>
+      &ldquo;<span class="cat">Determina<i>tive</i></span> and <span class="cat">adjec<i>tive</i></span> are lexical categories.&rdquo;
+    </div>
+  </div>
+  <div class="notes">This is where the deck&rsquo;s colour code earns its keep: determiner is orange (a function); determinative is green (a category). Some reference books use the two terms the other way around, so warn students before they meet the wider literature. Learner connection from the chapter: <i>*she passed me ball</i> is ungrammatical because a singular countable noun requires a determiner.</div>
+</section>
+
+<!-- 9 · Modifier · Complement · Object -->
+<section class="slide dense">
+  <h2><span class="fn">Modifier</span> · <span class="fn">Complement</span> · <span class="fn">Object</span></h2>
+  <div class="content">
+    <div class="cols">
+      <div class="col">
+        <h3>Modifier <span class="muted">(Dep)</span></h3>
+        <ul>
+          <li>Can often change position: <i>he <u>quickly</u> jumped the fence</i> / <i>he jumped the fence <u>quickly</u>.</i></li>
+          <li>Can usually be removed: <i>a <u>nice, furry</u> dog was sitting there</i> &#8594; <i>a dog was sitting there.</i></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Complement <span class="muted">(Dep)</span></h3>
+        <ul>
+          <li>Complements &ldquo;complete&rdquo; a phrase and are &ldquo;selected&rdquo; by a head: <i>listen <u>to the music</u></i>, not <i>*listen <u>about the music</u>.</i></li>
+          <li>&ldquo;If a phrase is indifferent about a head, it&rsquo;s not a complement&rdquo;: <i>eat/play/work/think/sit <u>on Monday</u>.</i></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Object <span class="muted">(a kind of Comp)</span></h3>
+        <ul>
+          <li>&ldquo;Objects are always dependents in VPs or in PPs&rdquo;: <i>grab <u>the bag</u></i> · <i>in <u>the bag</u>.</i></li>
+          <li>Passive test: <i>A friend made <u>the cake</u></i> &#8594; <i><u>the cake</u> was made by a friend.</i></li>
+          <li><i>be</i>, <i>become</i>, <i>seem</i>, <i>appear</i>, <i>feel</i> (<i>I feel good</i>) take complements, but not objects.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="notes">The chapter is frank that the boundary between complements and modifiers &ldquo;can be very fuzzy&rdquo;; students shouldn&rsquo;t expect algorithmic certainty. Its spelling aside is worth repeating: complements complete a phrase; compliments are nice things you say about somebody. Heads take zero, one, two, or sometimes three complements, but never four.</div>
+</section>
+
+<!-- 10 · Activity -->
+<section class="slide dense">
+  <h2>Activity: underline the <span class="fn">subjects</span></h2>
+  <div class="content">
+    <p style="margin:0.3em 0;">&ldquo;Underline the whole subject in each quotation. If there is more than one subject, underline the first two. Ignore any further subjects.&rdquo; <span class="muted">(five of the chapter&rsquo;s nine)</span></p>
+    <ol>
+      <li value="1">&ldquo;Undressing her was an act of recklessness, a kind of vandalism, like releasing a zoo full of animals, or blowing up a dam.&rdquo; <span class="attrib">Michael Chabon</span></li>
+      <li value="2">&ldquo;The war in Zagreb began over a pack of cigarettes.&rdquo; <span class="attrib">Sara Novi&#263;</span></li>
+      <li value="4">&ldquo;A sudden warm rainstorm washes down in sweet hyphens.&rdquo; <span class="attrib">J. M. Ledger</span></li>
+      <li value="7">&ldquo;We were all a little drunk with spring, like the fat bees reeling from flower to flower, and a strange insurrectionary current ran among us.&rdquo; <span class="attrib">Tobias Wolff</span></li>
+      <li value="9">&ldquo;Lizards skit like quick beige sticks.&rdquo; <span class="attrib">Richard Beard</span></li>
+    </ol>
+  </div>
+  <div class="notes">Answers from the chapter&rsquo;s answer key: 1 <i>Undressing her</i>; 2 <i>The war</i>; 4 <i>A sudden warm rainstorm</i>; 7 <i>We &#8230; a strange insurrectionary current</i>; 9 <i>Lizards</i>. Item 1 rewards discussion: the subject isn&rsquo;t a typical NP, which the chapter anticipates (&ldquo;subjects can also be clauses, VPs, or even preposition phrases&rdquo;).</div>
+</section>
+
+<!-- 11 · Adjectives -->
+<section class="slide dense">
+  <h2><span class="cat">Adjectives</span>: properties and tests</h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;Adjectives typically denote properties or characteristics, but not objects or actions&rdquo;, and they always head adjective phrases.</li>
+      <li>AdjPs typically function as modifiers in NPs (<i>a <u>nice</u> day</i>) and complements in VPs (<i>was <u>nice</u></i>); also complements in PPs (<i>for <u>free</u></i>).</li>
+    </ul>
+    <p style="margin:0.4em 0 0.1em;"><span class="sc">Two reliable tests</span></p>
+    <ul>
+      <li>&ldquo;Any phrase that can function as complement to all three of <i>be</i>, and <i>become</i>, and <i>seem</i> is an adjective phrase&rdquo;: <i>is/became/seems clear, aware, available, pregnant, familiar to me.</i></li>
+      <li>&ldquo;Any word that can be modified by all three of <i>very</i>, and <i>too</i>, and <i>so</i> is an adjective (or an adverb)&rdquo;: <i>very/too/so good, important, late.</i></li>
+    </ul>
+    <p style="margin:0.4em 0 0.1em;"><span class="sc">Weaker signals, shared with adverbs</span></p>
+    <ul>
+      <li><i>-er</i>/<i>-est</i>: <i>bigger, biggest</i>; but also <i>run faster</i>, <i>work harder.</i></li>
+      <li><i>more/less/most/least likely, expensive.</i></li>
+      <li><i>-ly</i> derivation: <i>quick</i> &#8594; <i>quickly</i>; <i>final</i> &#8594; <i>finally.</i></li>
+    </ul>
+  </div>
+  <div class="notes">The chapter&rsquo;s informal denotation groups: evaluative (<i>good</i>, <i>helpful</i>), scalar (<i>big</i>, <i>old</i>), relationship (<i>Canadian</i>, <i>ninth</i>), material (<i>wooden</i>), state (<i>viscous</i>). These are everyday descriptions, not technical terms. And no single criterion defines the category; the chapter ties this back to the soup sketch.</div>
+</section>
+
+<!-- 12 · Tests in action -->
+<section class="slide dense">
+  <h2>Tests in action: Garc&iacute;a M&aacute;rquez</h2>
+  <div class="content">
+    <p style="margin:0.3em 0;">From &ldquo;A very old man with enormous wings&rdquo; (trans. Gregory Rabassa). The chapter runs five words through the tests:</p>
+    <table>
+      <thead><tr><th>Word</th><th>In context</th><th>Evidence</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td><i>following</i></td><td><i>the following day</i></td><td>not modifiable by <i>very</i>, <i>so</i>, or <i>too</i>; no <i>more/most/less/least following</i>; no <i>the followingest</i>; no adverb <i>followingly</i>; not <i>the day became following</i></td><td>probably not an adjective; consider a verb</td></tr>
+        <tr><td><i>those</i></td><td><i>in those times</i></td><td>a pointing meaning, not a property; not gradable with <i>-er</i>, <i>more</i>, or <i>less</i>; no <i>very</i>; no <i>become</i>/<i>seem</i>; no word <i>*thosely</i></td><td>probably not an adjective</td></tr>
+        <tr><td><i>wire</i></td><td><i>the wire chicken coop</i></td><td>denotes a physical object; <i>that seems like wire</i> but not <i>*that seems wire</i></td><td>probably a noun</td></tr>
+        <tr><td><i>magnanimous</i></td><td><i>they felt magnanimous</i></td><td><i>more or less magnanimous</i>; <i>very</i>; adverb <i>magnanimously</i>; <i>it seems magnanimous</i></td><td><span class="cat">an adjective</span></td></tr>
+        <tr><td><i>fresh</i></td><td><i>fresh water</i></td><td>scalar property; <i>fresher</i>, <i>freshest</i>, <i>least fresh</i>; <i>very fresh</i>; adverb <i>freshly</i>; <i>seem fresh</i></td><td><span class="cat">clearly an adjective</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notes">The chapter&rsquo;s pause-and-reflect moment: two words that look like adjectives (<i>following</i>, <i>those</i>) fail the diagnostics, which is why we use multiple tests rather than one criterion. <i>Following</i> ends in <i>-ing</i>, so have students consider whether it&rsquo;s a verb; <i>wire</i> denotes a physical object, so consider a noun.</div>
+</section>
+
+<!-- 13 · Pronouns -->
+<section class="slide">
+  <h2><span class="cat">Pronouns</span></h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;Pronouns are a special kind of noun.&rdquo; They typically refer to another NP: <i>Xi saw <u>the egg</u> fall but caught <u>it</u> before <u>it</u> smashed</i> (the pronoun <i>it</i> refers to the egg).</li>
+      <li>Ever notice? <i>Look at the baby. It&rsquo;s so cute</i>, but never <i>Look at her boyfriend. *It&rsquo;s so cute.</i></li>
+      <li>Plural <i>they</i> refers to anything from teachers to trees; singular <i>they</i> is only for persons.</li>
+      <li>Dummy pronouns don&rsquo;t refer: <i><u>There</u> are two dummy pronouns</i> · <i><u>It</u>&rsquo;s windy today.</i> &ldquo;Their role is purely grammatical, because English demands a subject in this context.&rdquo;</li>
+      <li>Only a pronoun (but not all pronouns) can appear in a tag question: <i>that&rsquo;s very interesting, <span class=br>[</span>isn&rsquo;t <u>it</u><span class=br>]</span>?</i> · <i>there&rsquo;s more, <span class=br>[</span>isn&rsquo;t <u>there</u><span class=br>]</span>?</i></li>
+    </ul>
+  </div>
+  <div class="notes">Possessive gender agreement runs opposite to French: English <i>his</i>, <i>her<span class=br>(</span>s<span class=br>)</span></i>, and <i>its</i> agree with the possessor, French with the head noun, so <i>It&rsquo;s his grandmother.</i> pairs with <i>C&rsquo;est sa grand-m&egrave;re.</i> The chapter suggests pointing this out even to learners whose L1 makes no such distinction. The main pronoun paradigms are in the chapter&rsquo;s pronoun table.</div>
+</section>
+
+<!-- 14 · Determinatives -->
+<section class="slide dense">
+  <h2><span class="cat">Determinatives</span> and determinative phrases</h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;There is a good deal of confusion about the terms determiner and determinative. The former is a function and the latter a category.&rdquo;</li>
+      <li>DPs are mostly one word (<i>the ball</i> · <i>balls</i>), occasionally modified: <i><span class=br>[</span><u>many</u> more<span class=br>]</span> people</i> · <i><span class=br>[</span><u>that</u> many<span class=br>]</span> days</i> · <i><span class=br>[</span><u>all</u> these<span class=br>]</span> sandwiches</i> · <i><span class=br>[</span><u>almost</u> every<span class=br>]</span> time</i> · <i><span class=br>[</span><u>at least</u> two<span class=br>]</span> times</i></li>
+      <li>Determinative or adjective? &ldquo;Most adjectives are happy to follow <i>the</i>, but it&rsquo;s quite rare for determinatives to do so.&rdquo; And most determinatives fit the frame __ <i>of the</i> <span class="sc">Noun</span>: <i><u>some</u> of the people</i> · <i><u>all</u> of the time</i> · <i><u>each</u> of the tests</i> · <i><u>many</u> of the changes</i>; adjectives never do.</li>
+      <li>Determinative or pronoun? Determinatives can refer (<i>I bought <u>a bag of chocolate chip cookies</u>, and I ate <u>some</u> on the way home</i>), but they lack pronoun forms, and pronouns fail the frame: <i>*she of the students</i> · <i>*us of the teachers.</i></li>
+    </ul>
+  </div>
+  <div class="notes">Merriam-Webster files <i>some</i> in <i>some people</i> as an adjective, and its referring use as a pronoun, though it has none of the characteristics of either category; traditional grammar had no determinative category, only &ldquo;articles&rdquo; plus &ldquo;adjectives&rdquo;. Determinatives also function as modifiers: <i>I feel <span class=br>[</span>much better<span class=br>]</span></i>, <i><span class=br>[</span>good enough<span class=br>]</span></i>, <i><span class=br>[</span>this good<span class=br>]</span></i>. The Simple English Wiktionary keeps a reliable list, though, confusingly, it calls them &ldquo;determiners&rdquo;.</div>
+</section>
+
+<!-- 15 · Definite vs indefinite -->
+<section class="slide dense">
+  <h2>Definite vs indefinite</h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;A given NP is either definite or indefinite. In English, this is usually marked by the choice of determin<i>er</i> (the function).&rdquo;</li>
+      <li>Definite: <i>the</i>, <i>this</i>, and possessive NPs such as <i>my</i> and <i>Brett&rsquo;s</i>; proper names and most pronouns are definite too.</li>
+      <li>Indefinite: <i>a</i>, <i>any</i>, <i>some</i>; most NPs without a determiner.</li>
+      <li><i>CGEL</i>&rsquo;s handle: definiteness can be understood as pre-empting a question with <i>which</i>? After <i>Where did you park the car?</i>, &ldquo;You thus don&rsquo;t need to ask <i>Which car?</i>: you know which one I&rsquo;m referring to.&rdquo; (Huddleston &amp; Pullum 2002: 368)</li>
+      <li>But grammar and meaning can split: &ldquo;generic <i>the</i> (<i>the lion is a noble beast</i>) is grammatically definite but doesn&rsquo;t pick out a specific lion, while specific <i>a</i> (<i>a certain student kept disrupting class</i>) is grammatically indefinite but does.&rdquo;</li>
+    </ul>
+  </div>
+  <div class="notes">For learners, the chapter flags that definiteness in English is always marked (by a definite determiner, or by being a pronoun or a proper name) but only optionally marked in many languages. And determiner choice is only partially conditioned by definiteness: countability, quantity, number, proximity, and possession all factor in. The mismatch bullet sets up the next slide.</div>
+</section>
+
+<!-- 16 · One label, two things -->
+<section class="slide dense">
+  <h2>When one label names two things</h2>
+  <div class="content">
+    <ul>
+      <li>From Chapter 1: <i>furniture</i> refers to individual items but is grammatically non-count. There&rsquo;s a syntactic property called &ldquo;countability&rdquo; and a semantic property with the same name. &ldquo;They usually agree; when they don&rsquo;t, confusion follows.&rdquo;</li>
+      <li>&ldquo;The large overlap makes the two look like one; the mismatches then look like exceptions.&rdquo;</li>
+    </ul>
+    <table>
+      <thead><tr><th>Term</th><th>Syntactic side</th><th>Semantic side</th><th>Mismatch</th></tr></thead>
+      <tbody>
+        <tr><td>Countability</td><td>takes numerals, pluralizes</td><td>individuation</td><td><i>furniture</i></td></tr>
+        <tr><td>Definiteness</td><td>determiner choice</td><td>identifiable referent</td><td>generic <i>the lion</i></td></tr>
+        <tr><td>Tense</td><td>verb inflection</td><td>temporal reference</td><td><i>I wish I knew</i></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>&ldquo;When a reference book&rsquo;s rule seems to have too many exceptions, check whether it&rsquo;s conflating a syntactic property with a semantic one.&rdquo;</li>
+    </ul>
+  </div>
+  <div class="notes">The chapter&rsquo;s payoff: &ldquo;you stop blaming the language for being irregular and start noticing that the description was muddled.&rdquo; The same pattern returns with tense and time in the verbs chapter, and it shows up with aspect, gender, and more.</div>
+</section>
+
+<!-- 17 · Noun phrases as determiners -->
+<section class="slide">
+  <h2><span class="cat">Noun phrases</span> as <span class="fn">determiners</span></h2>
+  <div class="content">
+    <ul>
+      <li>The dependent genitives <i>my</i>, <i>your</i>, <i>his</i>, <i>her</i>, <i>its</i>, <i>our</i>, and <i>their</i> are NPs: pronouns functioning as determiners, &ldquo;just as <i>the</i> and <i>some</i> do. The difference is purely categorical: <i>the</i> is a determinative; <i>my</i> is a pronoun.&rdquo;</li>
+      <li>Possessive NPs nest: in <i><span class=br>[</span><u>my</u> mother&rsquo;s<span class=br>]</span> sister</i>, <i>my</i> is Det in <i>my mother&rsquo;s</i>, and <i>my mother&rsquo;s</i> is Det in <i>my mother&rsquo;s sister.</i></li>
+      <li>Likewise <i><span class=br>[</span><u>the</u> dog&rsquo;s<span class=br>]</span> owner</i> · <i><span class=br>[</span><u>this</u> morning&rsquo;s<span class=br>]</span> headlines</i> · and even <i>my uncle&rsquo;s dog&rsquo;s vet.</i></li>
+    </ul>
+    <blockquote>&ldquo;The determiner function can be filled by a DP (<i>the</i>, <i>some</i>, <i>every</i>) or by a possessive NP (<i>my</i>, <i>Brett&rsquo;s</i>, <i>the dog&rsquo;s</i>). Two different <span class="cat">categories</span>, one <span class="fn">function</span>.&rdquo;</blockquote>
+  </div>
+  <div class="notes">In the chapter&rsquo;s Munro passage, most determiners aren&rsquo;t determinatives at all; they&rsquo;re possessive NPs (<i>their</i>, <i>her</i>, <i>his</i>, <i>Kath&rsquo;s</i>). In principle the nesting has no limit, though in practice we rarely go past two levels. This closes the loop on the chapter&rsquo;s opening claim: the category/function relationship is many-to-many.</div>
+</section>
+
+<!-- 18 · Key terms · read the chapter -->
+<section class="slide">
+  <h2>Key terms · read the chapter</h2>
+  <div class="content">
+    <p><span class="cat">Categories</span>: lexical category · phrasal category · noun · pronoun · adjective · determinative · NP · VP · AdjP · DP</p>
+    <p><span class="fn">Functions</span>: head · dependent · subject · determiner · modifier · complement · object</p>
+    <p><span class="sc">And</span>: definite · indefinite · dummy pronoun · tag question · category mistake</p>
+    <p class="muted" style="margin-top:1em;">Chapter 3 sections: Introduction · Categories and functions: An overview · Adjectives and their phrases · Pronouns, determinatives, and determinative phrases · Noun phrases as determiners · Summary</p>
+    <p style="margin-top:1em;">Download the book (free, CC BY 4.0): <a href="https://langsci-press.org/catalog/book/555">langsci-press.org/catalog/book/555</a></p>
+    <div class="footerline">CC BY 4.0 · Reynolds, Brett. 2026. <i>Language Landscapes: The ESL teacher&rsquo;s guide to how English works</i>. Berlin: Language Science Press. DOI 10.5281/zenodo.20612113</div>
+  </div>
+  <div class="notes">The chapter&rsquo;s closing advice to teachers: &ldquo;You don&rsquo;t need to cover all the exceptions and edge cases from the beginning, but you shouldn&rsquo;t be setting traps for yourself to fall into later.&rdquo; Left for the chapter itself: the full pronoun paradigm table, the determinative sample table and semantics figure, the Munro NP-bracketing passage, and the fill-in-the-gaps review.</div>
+</section>
+
+<div class="chrome brand">Language Landscapes · Chapter 3</div>
+<div class="chrome counter" id="counter">1 / 18</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var counter = document.getElementById('counter');
+  var cur = 0;
+
+  function show(n) {
+    if (n < 0) n = 0;
+    if (n > slides.length - 1) n = slides.length - 1;
+    slides[cur].classList.remove('active');
+    cur = n;
+    slides[cur].classList.add('active');
+    counter.textContent = (cur + 1) + ' / ' + slides.length;
+    if (history.replaceState) history.replaceState(null, '', '#' + (cur + 1));
+  }
+
+  var fromHash = parseInt(location.hash.slice(1), 10);
+  slides[0].classList.add('active');
+  show(isNaN(fromHash) ? 0 : fromHash - 1);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+        e.preventDefault(); show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); show(cur - 1); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(slides.length - 1); break;
+      case 's': case 'S':
+        document.body.classList.toggle('show-notes'); break;
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var sel = window.getSelection();
+    if (sel && sel.toString().length > 0) return;
+    if (e.clientX > window.innerWidth / 2) { show(cur + 1); } else { show(cur - 1); }
+  });
+})();
+</script>
+</body>
+</html>

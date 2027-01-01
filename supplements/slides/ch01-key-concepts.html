@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Landscapes · Chapter 1 · Some key concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Language Landscapes slide deck · book-derived identity (see supplements/design/tokens.css) */
+:root {
+  --ll-cream: #faf7f1;
+  --ll-ink: #1a1a1a;
+  --ll-muted: #6b6b6b;
+  --ll-hairline: #e0d9cc;
+  --ll-maroon: #800020;
+  --ll-green: #1b9e77;   /* categories */
+  --ll-orange: #d95f02;  /* functions / contrast */
+  --ll-paper: #fffdf8;
+  --ll-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { font-size: clamp(13px, 1.45vw, 21px); }
+body {
+  margin: 0;
+  background: var(--ll-cream);
+  color: var(--ll-ink);
+  font-family: var(--ll-serif);
+  line-height: 1.5;
+  overflow: hidden;
+}
+a { color: var(--ll-maroon); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* ---------- slides ---------- */
+.slide {
+  position: absolute;
+  inset: 0 0 2.4rem 0;
+  padding: 4.5vh 6vw 2vh;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: default;
+}
+.slide.current { display: flex; }
+h1, h2 {
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.5rem 0;
+  border-bottom: 1px solid var(--ll-hairline);
+  padding-bottom: 0.35rem;
+}
+h1 { font-size: 2.3rem; line-height: 1.15; }
+h2 { font-size: 1.6rem; }
+h3.sub {
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+  margin: 0.9rem 0 0.25rem 0;
+}
+.kicker {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--ll-muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.4rem 0;
+}
+p { margin: 0.45rem 0; }
+ul, ol { margin: 0.45rem 0; padding-left: 1.4rem; }
+li { margin: 0.22rem 0; }
+blockquote {
+  margin: 0.6rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 1px solid var(--ll-hairline);
+}
+.small { font-size: 0.9rem; }
+.muted { color: var(--ll-muted); }
+.term { font-variant: small-caps; letter-spacing: 0.02em; }
+.cat  { font-variant: small-caps; letter-spacing: 0.02em; color: var(--ll-green); }
+.fn   { font-variant: small-caps; letter-spacing: 0.02em; color: var(--ll-orange); }
+.callout {
+  border: 1px solid var(--ll-hairline);
+  background: var(--ll-paper);
+  padding: 0.5rem 1rem;
+  margin-top: 0.7rem;
+}
+.cols2 { column-count: 2; column-gap: 3rem; }
+.cols2 li { break-inside: avoid; }
+table { border-collapse: collapse; margin: 0.6rem 0; }
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.28rem 1rem 0.28rem 0;
+  border-bottom: 1px solid var(--ll-hairline);
+}
+th {
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--ll-ink);
+}
+/* Wason cards */
+.wcards { display: flex; gap: 1.3rem; margin: 0.8rem 0; }
+.wcard {
+  width: 4rem; height: 5.6rem;
+  border: 1px solid var(--ll-ink);
+  background: var(--ll-paper);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+}
+.wcard.blue { background: #4a6d9b; }
+.wcard.red  { background: #a03a3a; }
+/* interlinear gloss */
+.gloss { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 0.7rem 0 0.2rem 0; }
+.gw { display: flex; flex-direction: column; }
+.gw i { font-style: italic; }
+.gw span { font-size: 0.85em; }
+.glt { margin: 0.2rem 0 0 0; }
+.sc { font-variant: small-caps; }
+/* key-term chips */
+.chips span {
+  display: inline-block;
+  border: 1px solid var(--ll-hairline);
+  background: var(--ll-paper);
+  padding: 0.1em 0.55em;
+  margin: 0.16em 0.16em 0.16em 0;
+}
+/* title slide */
+.title-slide { justify-content: center; }
+.title-slide h1 { border-bottom: none; }
+.title-rule { border: none; border-top: 1px solid var(--ll-hairline); margin: 1.2rem 0; }
+
+/* ---------- chrome ---------- */
+footer {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.2rem;
+  border-top: 1px solid var(--ll-hairline);
+  background: var(--ll-cream);
+  color: var(--ll-muted);
+  font-size: 0.72rem;
+  z-index: 5;
+}
+footer .hint { text-align: center; }
+#count { font-variant-numeric: tabular-nums; }
+#notespanel {
+  position: fixed;
+  left: 0; right: 0; bottom: 2.4rem;
+  max-height: 38vh;
+  overflow: auto;
+  background: var(--ll-paper);
+  border-top: 1px solid var(--ll-hairline);
+  padding: 0.8rem 6vw 1rem;
+  display: none;
+  z-index: 4;
+}
+body.show-notes #notespanel { display: block; }
+#notespanel .nhead {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--ll-muted);
+  font-size: 0.8rem;
+  margin: 0 0 0.3rem 0;
+}
+#notespanel p { margin: 0.3rem 0; font-size: 0.92rem; }
+.notes { display: none; }
+
+/* ---------- print: one landscape page per slide ---------- */
+@page { size: letter landscape; margin: 0; }
+@media print {
+  html { font-size: 12.5pt; }
+  body { overflow: visible; background: var(--ll-cream); }
+  footer, #notespanel { display: none !important; }
+  .slide {
+    display: flex !important;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100vh;
+    padding: 1.4cm 2cm 1.6cm;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .slide:last-of-type { page-break-after: avoid; break-after: avoid; }
+  .slide::before {
+    content: "Reynolds · Language Landscapes · CC BY 4.0";
+    position: absolute; left: 2cm; bottom: 0.55cm;
+    font-size: 9pt; color: var(--ll-muted);
+  }
+  .slide::after {
+    content: attr(data-n) " / 18";
+    position: absolute; right: 2cm; bottom: 0.55cm;
+    font-size: 9pt; color: var(--ll-muted);
+  }
+  a { color: var(--ll-maroon); text-decoration: none; }
+}
+u { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+i .br { font-style: normal; }
+</style>
+</head>
+<body>
+
+<main id="deck">
+
+<!-- 1 · title -->
+<section class="slide title-slide" data-n="1">
+  <p class="kicker">Chapter 1</p>
+  <h1>Some key concepts, terms, and ways of thinking about English grammar</h1>
+  <hr class="title-rule">
+  <p><i>Language Landscapes: The ESL teacher&rsquo;s guide to how English works</i></p>
+  <p>Brett Reynolds</p>
+  <p class="muted">Textbooks in Language Sciences 19 &middot; CC BY 4.0</p>
+  <p class="small"><a href="https://langsci-press.org/catalog/book/555">langsci-press.org/catalog/book/555</a></p>
+  <aside class="notes">
+    <p>The chapter opens with an epigraph from Kazim Ali&rsquo;s poem &ldquo;Origin Story&rdquo; (not reproduced here). Today&rsquo;s session is about ways of thinking, not lists of rules: why definitions of grammatical terms fail, and how to reason about categories anyway. Reassure the room early: the chapter itself says that feeling nervous about grammar is normal.</p>
+  </aside>
+</section>
+
+<!-- 2 · learning objectives -->
+<section class="slide" data-n="2">
+  <h2>Learning objectives</h2>
+  <ul>
+    <li>Understand why necessary and sufficient conditions fail for linguistic definitions</li>
+    <li>Distinguish everyday from technical meanings of grammatical terms</li>
+    <li>Apply critical thinking strategies including looking for counter-examples</li>
+    <li>Begin to identify the basic lexical categories of English: nouns, verbs, adjectives, and determinatives</li>
+    <li>Recognize how words can belong to different categories in different contexts</li>
+    <li>Understand the concept of lexical categories as prototype-based rather than rule-based</li>
+    <li>Apply systematic criteria to identify lexical categories despite boundary cases</li>
+    <li>Appreciate the complexity underlying seemingly simple grammatical concepts</li>
+  </ul>
+  <aside class="notes">
+    <p>These are the chapter&rsquo;s objectives, verbatim. The motivation is Teacher Language Awareness (Andrews 2007): teachers who understand how language works as a system are better equipped to diagnose learner errors and anticipate difficulty. Adjectives and determinatives are only glimpsed in this chapter (adjective phrases as modifiers; <i>the</i> and <i>a</i>); later chapters take them up properly.</p>
+  </aside>
+</section>
+
+<!-- 3 · soup + necessary and sufficient conditions -->
+<section class="slide" data-n="3">
+  <h2>What makes soup soup?</h2>
+  <p>&ldquo;What&rsquo;s the difference between tea and soup, sauce and soup, porridge and soup, stew and soup, juice and soup?&rdquo;</p>
+  <p>And don&rsquo;t forget &ldquo;gazpacho, salmorejo, cucumber soup, and other cold soups.&rdquo;</p>
+  <p>&ldquo;Most things, when you start looking at examples and counter-examples, turn out to be really hard to pin down.&rdquo;</p>
+  <h3 class="sub">The trap: necessary and sufficient conditions</h3>
+  <ul>
+    <li>&ldquo;A necessary condition must be present for acceptance; a sufficient condition, if present, guarantees acceptance.&rdquo;</li>
+    <li>Where it works, mathematics: &ldquo;An integer is an even number if dividing it by two results in another integer.&rdquo;</li>
+  </ul>
+  <aside class="notes">
+    <p>Open with the question cold and let the room argue; the chapter cites a BBC Scotland video (https://youtu.be/Y1HVTNxwt7w) you can play. Divisibility by two is both necessary and sufficient for evenness, and that is exactly the standard language refuses to meet. The chapter&rsquo;s warning: &ldquo;The problem is that we try to define things by picking out necessary and sufficient conditions.&rdquo;</p>
+  </aside>
+</section>
+
+<!-- 4 · the trouble with definitions -->
+<section class="slide" data-n="4">
+  <h2>The trouble with definitions</h2>
+  <p>Try the schoolroom definitions: a noun is &ldquo;a word that denotes a person, place, or thing&rdquo;; a verb is &ldquo;an action word&rdquo;.</p>
+  <p>What kind of word could be more of an action word than <i>action</i>?</p>
+  <ul>
+    <li><i>We need to <u>action</u> these tasks before the end of the day.</i> (a verb, but rare)</li>
+    <li>Dictionaries define many nouns with the phrase &ldquo;the action of&hellip;&rdquo;: <i>violation</i>, <i>blow</i>, <i>cue</i>, <i>signal</i>, <i>sin</i></li>
+  </ul>
+  <p>&ldquo;Nouns can be action words too.&rdquo;</p>
+  <aside class="notes">
+    <p>The word <i>action</i> is usually a noun, but there is also a verb <i>action</i>; or better, there are two <i>action</i>s, the common one a noun and the rare one a verb. The circularity is the deeper point: &ldquo;We define words to understand language, but we need to understand language to define words.&rdquo;</p>
+  </aside>
+</section>
+
+<!-- 5 · a thinking trap -->
+<section class="slide" data-n="5">
+  <h2>A thinking trap</h2>
+  <p>Four cards. Each has a number on one side and a colour on the other. You can see:</p>
+  <div class="wcards">
+    <div class="wcard">3</div>
+    <div class="wcard">8</div>
+    <div class="wcard blue"></div>
+    <div class="wcard red"></div>
+  </div>
+  <p>Rule to check: &ldquo;if a card has an even number on one side, then the other side is blue&rdquo;. Which card(s) do you flip?</p>
+  <h3 class="sub">The same trap in grammar: testing &ldquo;an action word&rdquo;</h3>
+  <ul>
+    <li><i>run</i> is an &ldquo;action word&rdquo; (it is) and a verb (it is), confirming evidence</li>
+    <li>but <i>action</i>, and <i>run</i> in <i>I went for a run</i>, are action words that aren&rsquo;t verbs</li>
+    <li>and <i>exist</i> and <i>sense</i> are verbs that aren&rsquo;t obviously action words</li>
+  </ul>
+  <aside class="notes">
+    <p>Most people say 8 and blue; the answer is 8 and red. Flipping blue tests nothing (the rule says nothing about what blue cards must have), but &ldquo;The red card holds the key. Turn it over, and if you find an even number, the rule would be violated.&rdquo; The lesson, in the chapter&rsquo;s words: &ldquo;Our goal is not only to affirm the rule but also to look for counter-examples,&rdquo; because &ldquo;A definition that either includes non-members or excludes members is not a good definition.&rdquo;</p>
+  </aside>
+</section>
+
+<!-- 6 · saying it carefully -->
+<section class="slide" data-n="6">
+  <h2>Saying it carefully</h2>
+  <blockquote>
+    <p>It&rsquo;s true that &ldquo;persons, places, and things are only denoted by nouns,&rdquo; but</p>
+    <p>it&rsquo;s false that &ldquo;nouns only denote persons, places, and things.&rdquo;</p>
+  </blockquote>
+  <p>Verbs &ldquo;never denote physical objects, or people or places, for that matter. We need a noun for that.&rdquo;</p>
+  <h3 class="sub">Taking stock: the chapter&rsquo;s three lessons</h3>
+  <ol class="small">
+    <li>&ldquo;A simple definition with necessary and sufficient conditions will include things that don&rsquo;t belong (gravy is made from stock but it&rsquo;s not soup) and exclude things that do belong (gazpacho is served cold but it&rsquo;s still soup).&rdquo;</li>
+    <li>&ldquo;We can&rsquo;t just make our definition fit the examples we have in mind. We need to consciously think of counter-examples.&rdquo;</li>
+    <li>&ldquo;Sometimes we need to restate our ideas to accurately express them.&rdquo;</li>
+  </ol>
+  <aside class="notes">
+    <p>The two statements differ only in order, and only one is true; this non-commutativity runs through the whole chapter. And the payoff of getting categories right: &ldquo;categorizing words is a tool, not the end goal&rdquo;, and &ldquo;Having the right categories means you can say more with less&rdquo;.</p>
+  </aside>
+</section>
+
+<!-- 7 · what do we mean by phrase? -->
+<section class="slide" data-n="7">
+  <h2>What do we mean by <i>phrase</i>?</h2>
+  <p>Everyday sense: &ldquo;a group of words that go together to express an idea&rdquo;, like <i>on the table</i> or <i>be going to</i>.</p>
+  <p>The technical sense used in this book, a structure with two properties:</p>
+  <ol>
+    <li>&ldquo;It has a <span class="fn">head</span>, a core word that determines the basic properties of the whole phrase&rdquo;</li>
+    <li>&ldquo;It may have <span class="fn">dependents</span>, optional words or other phrases that modify or complete the meaning of the head&rdquo;</li>
+  </ol>
+  <p>One-word phrases are allowed:</p>
+  <ul>
+    <li><i>Stop</i>!</li>
+    <li>Would you like <i>pepper</i> with that?</li>
+  </ul>
+  <aside class="notes">
+    <p>Both senses are legitimate; academics often adopt common words and give them technical meanings, and teachers need to know when a term is being used technically. Watch the trap case: <i>coffee and tea</i> looks like a phrase but is technically a coordination of two noun phrases joined by <i>and</i>; none of these words is the head.</p>
+  </aside>
+</section>
+
+<!-- 8 · phrases that aren't phrases -->
+<section class="slide" data-n="8">
+  <h2>Phrases that aren&rsquo;t phrases</h2>
+  <p>Everyday &ldquo;phrases&rdquo; that fail the technical test:</p>
+  <ul class="cols2">
+    <li><i>can&rsquo;t help but</i></li>
+    <li><i>let alone</i></li>
+    <li><i><span class=br>[</span>want to<span class=br>]</span> try again</i></li>
+    <li><i><span class=br>[</span>pick up<span class=br>]</span> the pencil</i></li>
+    <li><i>good or bad</i></li>
+    <li><i>salt and pepper</i></li>
+  </ul>
+  <p>(a&ndash;b) are missing their required dependents: you can&rsquo;t say <i>this isn&rsquo;t working, let alone</i>.</p>
+  <p>(c&ndash;d) are artificially extracted; <i>want to try again</i> and <i>pick up the pencil</i> are complete.</p>
+  <p>(e&ndash;f) are coordinations: &ldquo;neither noun licenses the other; they&rsquo;re simply equals&rdquo;, so there is no <span class="fn">head</span>.</p>
+  <aside class="notes">
+    <p>Coordination joins elements of equal status with no single head, which makes it fundamentally different from headed phrases. The chapter asks for no more than alertness at this stage: <i>phrase</i> will look familiar but is being used in a subtly different way.</p>
+  </aside>
+</section>
+
+<!-- 9 · noun properties -->
+<section class="slide" data-n="9">
+  <h2>Nouns: properties, not a definition</h2>
+  <p class="small">&ldquo;There&rsquo;s no perfect definition of <span class="cat">noun</span>&rdquo;, &ldquo;just as there&rsquo;s no perfect definition of <i>soup</i>&rdquo;, so we hedge with <i>can</i>, <i>almost</i>, <i>typically</i>.</p>
+  <ul class="cols2 small">
+    <li>Nouns can denote almost anything.</li>
+    <li>A word that denotes a person, place, or thing is a noun (but not &ldquo;a noun is a word that denotes person, place, or thing&rdquo;).</li>
+    <li>A word that is countable is a noun (but not &ldquo;all nouns are countable&rdquo;).</li>
+    <li>Almost any word that is plural is a noun (but not &ldquo;all nouns can be plural&rdquo;).</li>
+    <li>Nouns often follow <i>the</i> or <i>a</i> (but not &ldquo;words following <i>the</i> or <i>a</i> are nouns&rdquo;).</li>
+    <li>Nouns head noun phrases (NPs).</li>
+    <li>Noun phrases can typically include adjective phrases as modifiers (and other types of phrases typically can&rsquo;t).</li>
+    <li>Noun phrases can&rsquo;t typically include adverb phrases as modifiers (but other types of phrases typically can).</li>
+    <li>Noun phrases can perform a variety of functions, including subject and object (but not &ldquo;subjects and objects are noun phrases&rdquo;).</li>
+    <li>Noun phrases can typically be possessive.</li>
+  </ul>
+  <div class="callout small">
+    Corpus check: &ldquo;<i>the</i> is followed immediately by a noun about 34,500 times per million words, while it&rsquo;s followed immediately by a non-noun about 48,400 times per million words. So, while the next word after <i>the</i> is often a noun, anyone relying on this to be true will be wrong more often than they&rsquo;re right.&rdquo;
+  </div>
+  <aside class="notes">
+    <p>Every bullet pairs a true generalization with the false reversal, so the order of statement matters (the chapter&rsquo;s non-commutativity point: multiplication is commutative, division isn&rsquo;t). The corpus figures are the author&rsquo;s calculations from the Corpus of Contemporary American English (Davies, COCA). The chapter&rsquo;s plural examples already include <i>police</i> and <i>thanks</i>, which quietly set up the countability discussion.</p>
+  </aside>
+</section>
+
+<!-- 10 · good and less good nouns -->
+<section class="slide" data-n="10">
+  <h2>Good and less good nouns</h2>
+  <p>A word like <i>school</i> &ldquo;has all the properties listed above. It&rsquo;s a prototypical noun, a &lsquo;good&rsquo; example.&rdquo;</p>
+  <p class="small"><span class="term">Good examples</span>: <i>person</i>, <i>way</i>, <i>day</i>, <i>life</i>, <i>man</i>, <i>school</i>, <i>student</i>, <i>thing</i>, <i>house</i>, <i>family</i>, <i>work</i>, <i>part</i>, <i>night</i>, <i>country</i>, <i>government</i>, <i>place</i>, <i>money</i>, <i>water</i>, <i>room</i></p>
+  <p class="small"><span class="term">Less good examples</span>: <i>umbrage</i>, <i>contemplation</i>, <i>crockery</i>, <i>furniture</i>, <i>sake</i> (as in <i>for heaven&rsquo;s sake</i>), <i>shrift</i>, <i>what</i>, <i>behalf</i></p>
+  <p>The word <i>umbrage</i>: no plural, no possessive NPs with <i>umbrage</i> as head, no physical-object denotation, not countable (so no <i>an</i>).</p>
+  <p>Which nouns lack which properties?</p>
+  <aside class="notes">
+    <p>This is the prototype idea from the learning objectives: category membership without every property. Set the question as pair work; a good check is the Simple English Wiktionary or the Longman dictionary, both recommended in the chapter. Even the &ldquo;good&rdquo; list rewards scrutiny (<i>money</i> and <i>water</i> resist counting, for instance).</p>
+  </aside>
+</section>
+
+<!-- 11 · countability -->
+<section class="slide" data-n="11">
+  <h2>Countability</h2>
+  <p>The test: &ldquo;If you can say &lsquo;two x&rsquo;, where x is the noun, then x is a <span class="cat">count noun</span>.&rdquo;</p>
+  <ul class="small">
+    <li><i>two pencils</i> is fine, so <i>pencil</i> is a count noun</li>
+    <li>*<i>There are two furnitures</i> (* means ungrammatical), so <i>furniture</i> is a <span class="cat">non-count noun</span></li>
+    <li><i>jeans</i>: &ldquo;we count <i>pairs</i> of jeans, not jeans&rdquo;</li>
+    <li><i>police</i>: *<i>two police were standing on the corner</i>; instead <i>two <span class=br>(</span>police<span class=br>)</span> officers</i></li>
+    <li><i>meat</i>: countable when it means &lsquo;kinds of meat&rsquo;</li>
+  </ul>
+  <h3 class="sub">Why it matters</h3>
+  <ul>
+    <li><i>I had <span class=br>(</span>a<span class=br>)</span> tea.</i></li>
+    <li><i>I had a cookie.</i></li>
+    <li>*<i>I had cookie.</i></li>
+  </ul>
+  <p class="small">&ldquo;singular count nouns require a <span class="fn">determiner</span>&rdquo;, and <i>a</i> and <i>the</i> &ldquo;can function as determiners&rdquo; (so can <i>one</i>, <i>his</i>, <i>Brett&rsquo;s</i>, <i>every</i>)</p>
+  <aside class="notes">
+    <p>Terminology: the book uses count and non-count noun for the grammatical categories; learner dictionaries say countable/uncountable. Determiner names a function that words like <i>a</i> and <i>the</i> perform, which is why the count/non-count and singular/plural concepts jointly explain the cookie facts. This is the chapter&rsquo;s system point: parts of the grammar you&rsquo;ve learned solve mysteries in parts you haven&rsquo;t.</p>
+  </aside>
+</section>
+
+<!-- 12 · countability isn't obvious -->
+<section class="slide" data-n="12">
+  <h2>Countability isn&rsquo;t obvious</h2>
+  <p class="small">Longman&rsquo;s definition:</p>
+  <blockquote class="small">
+    <p>&ldquo;An uncountable noun has no plural form and refers to something which can&rsquo;t be counted or regarded as either singular or plural, for example &lsquo;money&rsquo; or &lsquo;happiness&rsquo;.&rdquo;</p>
+  </blockquote>
+  <p class="small">Counter-examples, plural nouns you can&rsquo;t count: <i>police</i>, <i>pants</i> (&ldquo;We say <i>two pairs of pants</i>, not *<i>two pants</i>&rdquo;), <i>groceries</i>, <i>remains</i>, <i>clothes</i>, <i>scissors</i>. Longman&rsquo;s own entry for <i>glasses</i> is labeled uncountable.</p>
+  <h3 class="sub">And across languages</h3>
+  <div class="gloss">
+    <div class="gw"><i>J&rsquo;</i><span>I</span></div>
+    <div class="gw"><i>ai</i><span>have</span></div>
+    <div class="gw"><i>coup&eacute;</i><span>cut</span></div>
+    <div class="gw"><i>mes</i><span>my.<span class="sc">pl</span></span></div>
+    <div class="gw"><i>cheveux.</i><span>hair.<span class="sc">pl</span>.</span></div>
+  </div>
+  <p class="glt">&lsquo;I cut my hair.&rsquo;</p>
+  <p class="small">French <i>cheveux</i> is &ldquo;a plural count noun&rdquo;; English <i>hair</i> is &ldquo;usually a singular non-count noun&rdquo;. &ldquo;Neither is more logical.&rdquo;</p>
+  <aside class="notes">
+    <p>The dictionary applies its labels correctly word by word but wrote a definition that its own entries contradict, the confirmation trap again. As the chapter says, &ldquo;in the realm of countability, what counts in one language may not count in another&rdquo;: these are inter-subjective judgments of a speech community, not objective facts, which is why materials that treat countability as if it were &ldquo;obvious from mere introspection&rdquo; fail learners (the chapter dissects one that tells children plums are countable because you can count them).</p>
+  </aside>
+</section>
+
+<!-- 13 · verbs: same form, worlds apart -->
+<section class="slide" data-n="13">
+  <h2>Verbs: same form, worlds apart</h2>
+  <p>&ldquo;nice verby verbs, really typical ones&rdquo;: <i>jump</i>, <i>walk</i>, <i>ask</i>, <i>turn</i>, <i>work</i>, <i>move</i>, <i>play</i>, <i>pull</i>, <i>reach</i>, <i>laugh</i></p>
+  <p>Are they action words? Of course. But the same list could be nouns:</p>
+  <table class="small">
+    <tr><th>as nouns</th><th>as verbs</th></tr>
+    <tr><td>She missed the <i>jump</i>.</td><td>She <i>jumped</i> the gap.</td></tr>
+    <tr><td>I went for a <i>walk</i>.</td><td>I <i>walk</i> the dog each morning.</td></tr>
+    <tr><td>That&rsquo;s a pretty big <i>ask</i>.</td><td>He&rsquo;s <i>asking</i> for a $10,000 raise.</td></tr>
+    <tr><td>Give it a <i>turn</i> and see.</td><td>It&rsquo;s hard to <i>turn</i> the knob.</td></tr>
+    <tr><td>I went to <i>work</i>.</td><td>I <i>work</i> in Toronto.</td></tr>
+  </table>
+  <p>&ldquo;In form, they may be the same. In function, they are worlds apart.&rdquo;</p>
+  <aside class="notes">
+    <p>The bare list is perfectly ambiguous; only context settles the category. Noun <i>walk</i> and verb <i>walk</i> belong to the same word family but are distinct words, &ldquo;in the same way that my brothers and I belong to the same Reynolds family but are, nevertheless, distinct people.&rdquo;</p>
+  </aside>
+</section>
+
+<!-- 14 · verb properties -->
+<section class="slide" data-n="14">
+  <h2>Verb properties</h2>
+  <ul class="small">
+    <li>Verbs typically denote actions and states, and they don&rsquo;t denote physical objects.</li>
+    <li>A word that has a past-tense form is a verb (but not all verbs have past-tense forms): <i>want</i> &rarr; <i>wanted</i>, <i>go</i> &rarr; <i>went</i>; <i>magazine</i> &rarr; (none)</li>
+    <li>Almost every verb has an <i>-s</i> form and an <i>-ing</i> form: <i>run</i> &rarr; <i>runs</i> &rarr; <i>running</i>; <i>go</i> &rarr; <i>goes</i> &rarr; <i>going</i></li>
+    <li>Almost every verb can follow the infinitive marker <i>to</i>.</li>
+    <li>A verb can&rsquo;t be modified by an adjective phrase; it can typically be modified by an adverb phrase: <i>run quickly</i>, <i>think deeply</i> (compare the noun phrases <i>a quick run</i>, <i>deep thoughts</i>)</li>
+    <li>A verb phrase must be headed by a verb (always).</li>
+    <li>A clause must be headed by a verb phrase (always).</li>
+    <li>A verb is often in an agreement relationship with a phrase functioning as the <span class="fn">subject</span> of the clause:
+      <ul>
+        <li>She studies English. (3rd person singular subject, <i>-s</i> form)</li>
+        <li>She studied English. (past tense, no agreement <i>-s</i>)</li>
+        <li>They study English. (<i>They</i> is not singular)</li>
+      </ul>
+    </li>
+  </ul>
+  <aside class="notes">
+    <p>The exceptions are the defective verbs: <i>must</i>, <i>beware</i>, and <i>ought</i> lack past-tense forms, and the modals <i>can</i>, <i>may</i>, <i>will</i>, <i>shall</i>, <i>must</i>, and <i>ought</i> lack <i>-s</i> and <i>-ing</i> forms. Note the two &ldquo;always&rdquo; statements; after all the hedging, students should feel how unusual an exceptionless claim is here.</p>
+  </aside>
+</section>
+
+<!-- 15 · auxiliary verbs -->
+<section class="slide" data-n="15">
+  <h2>Auxiliary verbs: the NICER properties</h2>
+  <table class="small">
+    <tr><th></th><th></th><th>Examples</th><th>Counter-examples</th></tr>
+    <tr><td><b>N</b></td><td>egation:</td><td>Lee <i>will</i> not eat.</td><td>*Lee eats not.</td></tr>
+    <tr><td><b>I</b></td><td>nversion:</td><td>Lee <i>has</i> eaten. &rarr; <i>Has</i> Lee eaten?</td><td>*Eats Lee?</td></tr>
+    <tr><td><b>C</b></td><td>ontraction:</td><td>didn&rsquo;t, shouldn&rsquo;t</td><td>*eatn&rsquo;t, *keptn&rsquo;t</td></tr>
+    <tr><td><b>E</b></td><td>llipsis:</td><td>Kim <i>was</i> eating, and Lee <i>was</i> ..., too.</td><td>*Kim kept eating, and Lee kept ..., too.</td></tr>
+    <tr><td><b>R</b></td><td>ebuttal:</td><td>I did t&oacute;o/s&oacute; read it. Did not!</td><td>*I tried t&oacute;o/s&oacute; to read it. *Tried not!</td></tr>
+  </table>
+  <p class="small muted">(Sag et al. 2020)</p>
+  <p class="small">The <span class="cat">modal auxiliary verbs</span>: will/won&rsquo;t; would/wouldn&rsquo;t; shall/shan&rsquo;t; should/shouldn&rsquo;t; may; might/mightn&rsquo;t; can/can&rsquo;t; could/couldn&rsquo;t; must/mustn&rsquo;t</p>
+  <p class="small">And a few others: <i>be</i>, <i>do</i> (for interrogatives), <i>have</i> (for the perfect); <i>need</i>, <i>dare</i>, <i>ought</i> (as modal auxiliaries, though not typically in North America)</p>
+  <aside class="notes">
+    <p>Auxiliaries are a small sub-category of verbs picked out by behaviour, not meaning: they negate directly, invert with the subject, contract, strand in ellipsis, and carry rebuttal stress. The chapter is candid that undefined terms appear here; &ldquo;Syntax is a system, and its elements can only be defined in relation to each other&rdquo;, and learners tolerate exactly this kind of temporary ambiguity all the time.</p>
+  </aside>
+</section>
+
+<!-- 16 · activity -->
+<section class="slide" data-n="16">
+  <h2>Activity: find the nouns</h2>
+  <blockquote>
+    <p>&ldquo;In reality, from the top of the ladder, standing erect on the last rung, you could just touch the Moon if you held your arms up. We had taken the measurements carefully (we didn&rsquo;t yet suspect that she was moving away from us); the only thing you had to be very careful about was where you put your hands.&rdquo;</p>
+  </blockquote>
+  <p class="muted">&nbsp;&ndash; Italo Calvino, &ldquo;The distance of the moon&rdquo;</p>
+  <aside class="notes">
+    <p>Answers from the chapter&rsquo;s key, for these two sentences: <i>reality</i>, <i>top</i>, <i>ladder</i>, <i>rung</i>, <i>you</i>, <i>Moon</i>, <i>you</i>, <i>your</i>, <i>arms</i>; <i>We</i>, <i>measurements</i>, <i>we</i>, <i>she</i>, <i>us</i>; <i>thing</i>, <i>you</i>, <i>you</i>, <i>your</i>, <i>hands</i>. The key counts pronouns, consistent with the chapter&rsquo;s plural-noun examples, which include <i>we</i>. Expect debate about <i>standing</i> and <i>careful</i>; send students back to the noun properties rather than to meaning.</p>
+  </aside>
+</section>
+
+<!-- 17 · habits of mind -->
+<section class="slide" data-n="17">
+  <h2>Habits of mind</h2>
+  <p>The chapter&rsquo;s summary, five approaches to thinking about English:</p>
+  <ol>
+    <li>&ldquo;Seeking counter-examples&rdquo;, which &ldquo;helps us to avoid telling our students things that are &lsquo;common knowledge&rsquo; and also wrong&rdquo;</li>
+    <li>&ldquo;Scrutinizing definitions&rdquo;, to explain them to learners and anticipate their questions</li>
+    <li>&ldquo;Recognizing non-commutativity&rdquo;: &ldquo;A implies B&rdquo; doesn&rsquo;t mean &ldquo;B implies A&rdquo;</li>
+    <li>&ldquo;Challenging our linguistic intuitions&rdquo;: what&rsquo;s obvious to us may be opaque to learners</li>
+    <li>&ldquo;Distinguishing between technical and everyday meanings of terms&rdquo;</li>
+  </ol>
+  <p>&ldquo;language is a system. Each part relies on others, and none can be fully understood in isolation.&rdquo;</p>
+  <aside class="notes">
+    <p>These habits, not the term lists, are the chapter&rsquo;s real deliverable. Each one showed up today: soup and the Wason cards (1, 2), the noun-property reversals and the COCA figures (3), countability across languages (4), and <i>phrase</i> (5).</p>
+  </aside>
+</section>
+
+<!-- 18 · key terms · read the chapter -->
+<section class="slide" data-n="18">
+  <h2>Key terms &middot; read the chapter</h2>
+  <p class="chips small">
+    <span>necessary and sufficient conditions</span><span>counter-example</span><span>phrase</span><span>head</span><span>dependent</span><span>noun</span><span>noun phrase (NP)</span><span>count noun</span><span>non-count noun</span><span>plural</span><span>possessive</span><span>verb</span><span>verb phrase (VP)</span><span>clause</span><span>agreement</span><span>auxiliary verb</span><span>modal auxiliary verb</span><span>NICER properties</span><span>defective verb</span><span>determiner</span><span>word family</span>
+  </p>
+  <h3 class="sub">Read Chapter 1</h3>
+  <ul class="small">
+    <li>1.1 Introduction (Necessary and sufficient conditions &middot; The trouble with (linguistic) definitions &middot; What do we mean by <i>phrase</i>?)</li>
+    <li>1.2 Nouns and noun phrases (Some examples &middot; Countability)</li>
+    <li>1.3 Verbs and verb phrases (Auxiliary verbs)</li>
+    <li>1.4 Summary</li>
+  </ul>
+  <p>Free download: <a href="https://langsci-press.org/catalog/book/555">https://langsci-press.org/catalog/book/555</a></p>
+  <aside class="notes">
+    <p>The chapter also has short-answer and discussion questions with a full answer key, a countability practice set, and multiple-choice checks on the noun properties; any of these works as homework. Point students to the Glossary for the terms that arrived before their definitions.</p>
+  </aside>
+</section>
+
+</main>
+
+<div id="notespanel">
+  <p class="nhead">Speaker notes</p>
+  <div id="notesbody"></div>
+</div>
+
+<footer>
+  <span>CC BY 4.0 &middot; Reynolds, Brett. 2026. <i>Language Landscapes</i>. Berlin: Language Science Press.</span>
+  <span class="hint">&larr; &rarr; navigate &middot; click right/left half &middot; S notes</span>
+  <span id="count"></span>
+</footer>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var count = document.getElementById("count");
+  var notesbody = document.getElementById("notesbody");
+  var i = 0;
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, j) { s.classList.toggle("current", j === i); });
+    count.textContent = (i + 1) + " / " + slides.length;
+    var notes = slides[i].querySelector(".notes");
+    notesbody.innerHTML = notes ? notes.innerHTML : "<p>(no notes)</p>";
+    if (history.replaceState) history.replaceState(null, "", "#" + (i + 1));
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+      e.preventDefault(); show(i + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+      e.preventDefault(); show(i - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault(); show(0);
+    } else if (e.key === "End") {
+      e.preventDefault(); show(slides.length - 1);
+    } else if (e.key === "s" || e.key === "S") {
+      document.body.classList.toggle("show-notes");
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("a, #notespanel, footer")) return;
+    if (e.clientX > window.innerWidth / 2) { show(i + 1); } else { show(i - 1); }
+  });
+
+  var start = parseInt((location.hash || "").replace("#", ""), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+
+</body>
+</html>

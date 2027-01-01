@@ -1,0 +1,30 @@
+{
+  "selected_by": "Brett Reynolds",
+  "selection_source": "Chat: actually, that's a low res image. I've replaced it with a higher res image",
+  "file": "supplements/video/pilot-2026-09/reference-image/Brett_Reynolds.jpg",
+  "source": "Brett_Reynolds.jpg uploaded by Brett to ElevenLabs Assets and downloaded through its preview on 7 September 2026",
+  "sha256": "6bb19eecd2da9289399e9ddef3069c67efc64cc3dd6fac8bb36b35cc5d8d1b46",
+  "width": 1395,
+  "height": 2093,
+  "reference_count": 1,
+  "preparation": "Preserved downloaded JPEG without image edits. A lossless PNG copy was made for a clipboard attachment attempt.",
+  "inspected_at": "2026-09-07T10:54:54.402Z",
+  "uploaded_to_elevenlabs": true,
+  "elevenlabs_asset_name": "Brett_Reynolds.jpg",
+  "clipboard_png": "reference-image/Brett_Reynolds.png",
+  "superseded_reference": {
+    "selected_by": "Brett Reynolds",
+    "selection_source": "Roughdraft comment c1, 2026-09-07T10:14:54.289Z",
+    "source_url": "https://brettreynolds.ca/Brett_Reynolds-320.jpg",
+    "file": "supplements/video/pilot-2026-09/reference-image/Brett_Reynolds-320.jpg",
+    "sha256": "baa885ff7dd971aa1c3cbfff394a2501249129cff1d042d86a3374f0ff947912",
+    "width": 213,
+    "height": 320,
+    "reference_count": 1,
+    "preparation": "Downloaded original JPEG; no edits or synthesis.",
+    "inspected_at": "2026-09-07T10:29:11.154Z",
+    "uploaded_to_elevenlabs": false,
+    "quality_check_pending": "Test whether the original image supplies sufficient facial detail."
+  },
+  "generation_reference_attachment_status": "Chosen via the asset Lip Sync shortcut, then reset when the audio Lip Sync shortcut populated the composer. The audio is attached; image reattachment remains blocked by file chooser and clipboard failures."
+}

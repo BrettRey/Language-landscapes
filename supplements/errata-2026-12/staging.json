@@ -1,0 +1,21 @@
+{
+  "staged_at": "2026-12-03T18:53:39.949206+00:00",
+  "target": "/Users/brettreynolds/projects/LLM-CLI-projects/personal/personal-website/language-landscapes/errata/index.html",
+  "staged": "/Users/brettreynolds/projects/LLM-CLI-projects/books/language-landscapes/supplements/errata-2026-12/errata-staged-2026-12.html",
+  "entries": [
+    "p1-objectives",
+    "p9-converse",
+    "p9-counting",
+    "p21-converses",
+    "p33-word-salad",
+    "p34-chomsky-quote",
+    "p34-kallini",
+    "p40-biases",
+    "p297-guessing",
+    "p419-recursion",
+    "p420-36b",
+    "p438-pled"
+  ],
+  "pdf_md5": "0bb3df22b15868a95f04a51b6bc192de",
+  "staged_sha256": "31d60bfe96959cc6d1f890ec1a18f91c9b5f228ceba7d213cee4b2ea6d181b82"
+}

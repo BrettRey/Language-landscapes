@@ -1,0 +1,52 @@
+{
+  "completedAt": "2026-10-04T16:44:04.081233+00:00",
+  "status": "Published and verified on the Language Landscapes website",
+  "plan": "supplements/interactive/tree-builder-plan-2026-10-04.md",
+  "approval": "Roughdraft session 97771 returned Review completed, 1 event; reviewed file retained all 503 words and had no comments or suggestions",
+  "url": "https://brettreynolds.ca/language-landscapes/tree-builder/",
+  "previewSession": 75415,
+  "exercises": [
+    "very happy",
+    "about it",
+    "very happy about it",
+    "I had my breakfast"
+  ],
+  "userRevisions": [
+    "Taller workspace with a visible pointer/keyboard resize handle and Fit tree height",
+    "Direct inconsistency feedback for a V heading an AdjP",
+    "Direct word/phrase explanation when a word has a function other than Head; no use of lexeme",
+    "Authored phrase-function explanations replacing generic book-matching feedback",
+    "Remove grouping moved to top toolbar next to Undo and Redo",
+    "N and V replace noun/verb subclass labels in palettes, answers, feedback, exports, and restored draft histories"
+  ],
+  "checks": {
+    "model": 10,
+    "browser": 36,
+    "accessibility": 11,
+    "publicationLocal": 5,
+    "liveFileHashes": 8,
+    "publicationLive": 6
+  },
+  "runtimeErrors": [],
+  "sourceCheck": "qa/source-check.json",
+  "limits": [
+    "Guided checking for four sourced examples; no automatic analysis of arbitrary sentences.",
+    "Browser QA used isolated Chromium contexts, including keyboard-only construction and emulated touch; not a cross-browser or physical-device certification.",
+    "Optional WebMCP tools passed an injected-registry contract check; native integration was not available and is not claimed.",
+    "No learner trial has been conducted."
+  ],
+  "files": {
+    "dist/app.js": "87775d304e625d1ccc3ffa02e751351bac7de2ac5ffb43b016a324d71d897a5c",
+    "dist/content.js": "ba07126bc69239a68e8d72d9fc65290fa102a2b53a57f9dac02c25484878efaa",
+    "dist/index.html": "01eb188b57505014fa848c09701b0c9f5a12629f889cbfdcd65392ad756422b4",
+    "dist/model.js": "c67484195819687fe2c489aaf839bc88e90a08e65d6c80a6402392c86f51ee5b",
+    "dist/styles.css": "f74f12a42b5cbdda89f276f6c7817798dc6f48f4e9569c186d51607d4671e8e7",
+    "dist/tokens.css": "bd7358915d5cb359835cd4f5720e06d9243cb2bb6e5c2d5ddb39f37894454cc1",
+    "dist/webmcp.js": "5e4ca5d06c35559ceeeb8142e09fb2d36dca10af5c88b221e29400ab72d815be"
+  },
+  "deployed": true,
+  "dependenciesAdded": false,
+  "manuscriptEdited": false,
+  "localPreview": "http://127.0.0.1:60356/",
+  "websiteCommit": "ac487b8b6b591130a1087fa2518a3be647397854"
+}

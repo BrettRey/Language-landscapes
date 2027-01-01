@@ -1,0 +1,39 @@
+{
+  "status": "staged_for_storyboard_and_quote_review",
+  "source": "supplements/audio/pilot-2026-09/final/reading-a.wav",
+  "source_sha256": "d5300c6cd8a2fed3fa12042b81e3e8e60433d04d538ea26de63652d99e65f55a",
+  "sample_rate": 44100,
+  "generation_requests": 0,
+  "clips": [
+    {
+      "id": "01-opening",
+      "file": "supplements/video/pilot-2026-09/reference-audio/01-opening.wav",
+      "source_in": 13.8,
+      "source_out": 23.1,
+      "duration_seconds": 10,
+      "tail_padding_seconds": 0.7,
+      "transcript": "And we'll start with a question that might seem simple at first, but will challenge us to think more deeply: What makes soup soup?",
+      "sha256": "35e816100d52fe5d5227488dc1df28779851ccc4f4a0da95fdd494e696d618c9"
+    },
+    {
+      "id": "02-counter-examples-test",
+      "file": "supplements/video/pilot-2026-09/reference-audio/02-counter-examples-test.wav",
+      "source_in": 322.3,
+      "source_out": 335.55,
+      "duration_seconds": 15,
+      "tail_padding_seconds": 1.75,
+      "transcript": "Our goal is not only to affirm the rule but also to look for counter-examples, situations where the rule fails. This is just as important with the definitions of linguistic concepts.",
+      "sha256": "47a1ecd3f53d61ff7fd2b49dd1f8d1905c25ef825a7a667245cdc549d11ffc2c"
+    },
+    {
+      "id": "03-closing",
+      "file": "supplements/video/pilot-2026-09/reference-audio/03-closing.wav",
+      "source_in": 505.95,
+      "source_out": 515.15,
+      "duration_seconds": 10,
+      "tail_padding_seconds": 0.8,
+      "transcript": "Having the right categories means you can say more with less, and this makes life easier for you and for your students.",
+      "sha256": "aa7bcaf3921eb892206dfd1a19bfa9137b9b3360ef3fdbfb5dedb22e39f7c603"
+    }
+  ]
+}

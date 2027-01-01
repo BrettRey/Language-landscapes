@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Landscapes · Ch. 8 · Analysing vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Language Landscapes design tokens (supplements/design/tokens.css) */
+:root {
+  --ll-cream: #faf7f1;
+  --ll-cream2: #fffdf8;
+  --ll-ink: #1a1a1a;
+  --ll-muted: #6b6b6b;
+  --ll-hairline: #e0d9cc;
+  --ll-maroon: #800020;
+  --ll-green: #1b9e77;   /* categories */
+  --ll-orange: #d95f02;  /* functions */
+  --ll-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ll-cream);
+  color: var(--ll-ink);
+  font-family: var(--ll-serif);
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: var(--ll-maroon); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+.slide {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  padding: 4.5vh 6.5vw 7vh;
+  flex-direction: column;
+  font-size: clamp(14px, 2.35vmin, 24px);
+  overflow: hidden;
+}
+.slide.active { display: flex; }
+
+h1, h2 {
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.35em;
+}
+h2 {
+  font-size: 1.7em;
+  border-bottom: 1px solid var(--ll-hairline);
+  padding-bottom: 0.2em;
+}
+.h2sub { font-size: 0.55em; color: var(--ll-muted); letter-spacing: 0.06em; }
+.kicker {
+  font-variant: small-caps;
+  letter-spacing: 0.14em;
+  color: var(--ll-maroon);
+  font-size: 0.85em;
+  margin-bottom: 0.4em;
+}
+.content { flex: 1 1 auto; min-height: 0; }
+.dense .content { font-size: 0.82em; }
+
+ul { margin: 0.35em 0; padding-left: 1.15em; }
+li { margin: 0.4em 0; }
+ol { margin: 0.35em 0; padding-left: 1.4em; }
+ol li { margin: 0.5em 0; }
+
+i b, b i { font-weight: 600; }
+.sc { font-variant: small-caps; letter-spacing: 0.03em; }
+.cat { color: var(--ll-green); font-variant: small-caps; letter-spacing: 0.02em; }
+.fn  { color: var(--ll-orange); font-variant: small-caps; letter-spacing: 0.02em; }
+.cat i, .fn i { font-variant: normal; }
+.muted { color: var(--ll-muted); }
+
+blockquote {
+  margin: 0.6em 0;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 1px solid var(--ll-maroon);
+}
+.attrib {
+  display: block;
+  text-align: right;
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--ll-muted);
+  font-size: 0.85em;
+}
+.legend, .anchor {
+  border: 1px solid var(--ll-hairline);
+  background: var(--ll-cream2);
+  padding: 0.5em 0.9em;
+  margin: 0.7em 0 0.2em;
+}
+.cols { display: flex; gap: 2.2vw; }
+.col { flex: 1 1 0; min-width: 0; }
+.col h3 {
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.2em;
+  font-size: 1.05em;
+  border-bottom: 1px solid var(--ll-hairline);
+  padding-bottom: 0.15em;
+}
+
+table { border-collapse: collapse; width: 100%; margin: 0.5em 0; }
+th, td { text-align: left; vertical-align: top; padding: 0.3em 0.7em 0.3em 0; }
+thead th {
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--ll-ink);
+}
+table { border-top: 1px solid var(--ll-ink); border-bottom: 1px solid var(--ll-ink); }
+tbody tr + tr td { border-top: 1px solid var(--ll-hairline); }
+
+table.proj { border: none; width: auto; margin: 0.6em auto; }
+.proj td { text-align: center; padding: 0.02em 0.8em; border: none !important; }
+.proj .bar { color: var(--ll-muted); font-size: 0.8em; line-height: 1; }
+
+.titleblock { margin: auto 0; }
+.titleblock .booktitle {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  font-size: 1.25em;
+  margin-top: 1.1em;
+}
+.titleblock .rule { border-top: 1px solid var(--ll-hairline); margin: 1.1em 0; max-width: 22em; }
+h1 { font-size: 2.6em; line-height: 1.15; max-width: 15em; }
+
+.notes {
+  display: none;
+  margin-top: auto;
+  border-top: 1px solid var(--ll-hairline);
+  padding-top: 0.45em;
+  font-size: 0.72em;
+  color: #3d3d3d;
+}
+.notes::before {
+  content: "Notes";
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  color: var(--ll-maroon);
+  margin-right: 0.7em;
+}
+body.show-notes .notes { display: block; }
+
+.chrome {
+  position: fixed;
+  bottom: 1.4vh;
+  font-size: 12px;
+  color: var(--ll-muted);
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+.brand { left: 2vw; }
+.counter { right: 2vw; font-variant: normal; letter-spacing: 0.05em; }
+.hint { font-size: 0.7em; color: var(--ll-muted); margin-top: 1.6em; }
+.footerline {
+  border-top: 1px solid var(--ll-hairline);
+  margin-top: 0.8em;
+  padding-top: 0.5em;
+  font-size: 0.68em;
+  color: var(--ll-muted);
+}
+
+@page { size: 11in 8.5in; margin: 0; }
+@media print {
+  body { background: var(--ll-cream); }
+  .slide {
+    display: flex !important;
+    width: 11in;
+    height: 8.5in;
+    padding: 0.55in 0.8in;
+    page-break-after: always;
+    break-after: page;
+    font-size: 13.5pt;
+  }
+  .chrome, .hint { display: none !important; }
+  .notes { display: none !important; }
+}
+u { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+i .br { font-style: normal; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Title -->
+<section class="slide">
+  <div class="content titleblock">
+    <div class="kicker">Chapter 8</div>
+    <h1>Analysing vocabulary</h1>
+    <div class="rule"></div>
+    <div class="booktitle">Language Landscapes</div>
+    <div><i>The ESL teacher&rsquo;s guide to how English works</i></div>
+    <div style="margin-top:0.9em;">Brett Reynolds</div>
+    <div class="muted" style="margin-top:0.4em;">Textbooks in Language Sciences 19 · CC BY 4.0</div>
+    <div class="hint">&#8592; &#8594; or click to navigate · S toggles speaker notes · print for PDF</div>
+  </div>
+  <div class="notes">Instructor deck for Chapter 8. Arrow keys or click to navigate, S toggles these notes, and browser print gives a clean landscape PDF. The book is free to download at https://langsci-press.org/catalog/book/555.</div>
+</section>
+
+<!-- 2 · Learning objectives -->
+<section class="slide dense">
+  <h2>Learning objectives</h2>
+  <div class="content">
+    <ul>
+      <li>Distinguish between semantic and syntactic notions of words and their implications for language analysis</li>
+      <li>Analyse word structure for bases, affixes, derivation, and inflection</li>
+      <li>Differentiate between word families, lemmas, shapes, and tokens for vocabulary counting purposes</li>
+      <li>Explain word frequency distribution patterns and their relationship to text coverage</li>
+      <li>Calculate vocabulary size requirements for different levels of text comprehension</li>
+      <li>Identify polysemy, collocations, and formulaic language</li>
+      <li>Understand how complementation patterns and selectional restrictions link vocabulary to syntax</li>
+      <li>Recognize common vocabulary teaching pitfalls and apply frequency-based principles</li>
+      <li>Apply morphological knowledge to decode unfamiliar words and understand word relationships</li>
+    </ul>
+  </div>
+  <div class="notes">These are the chapter&rsquo;s objectives, verbatim. The through-line is frequency: a few words dominate, most languish, and that drop-off shapes everything from word formation to text coverage to what deserves classroom time. The chapter&rsquo;s motto for the hour: grammar provides the architecture; vocabulary furnishes the rooms.</div>
+</section>
+
+<!-- 3 · Semantic and syntactic notions of words -->
+<section class="slide">
+  <h2>Semantic and syntactic notions of words</h2>
+  <div class="content">
+    <blockquote>&ldquo;Defining exactly what constitutes a &lsquo;word&rsquo; is trickier than it might seem at first glance. Like soup, it becomes much less obvious the moment you try to define it.&rdquo;</blockquote>
+    <ul>
+      <li>Semantically, a word is a unit of meaning. Dictionaries reflect this: <i>at the moment</i>, meaning &lsquo;now&rsquo;, is a single entry with multiple syntactic parts.</li>
+      <li>Consider <i>give up</i>: <i>I decided to <u>give up</u> smoking.</i> One dictionary entry, meaning &lsquo;stop doing or trying something&rsquo;.</li>
+      <li>Syntactically, <i>give</i> and <i>up</i> are distinct units, a <span class="cat">verb</span> and a <span class="cat">preposition</span>, &ldquo;as evidenced by their ability to be separated&rdquo;:
+        <ul>
+          <li><i>I <u>gave up</u> smoking last year.</i></li>
+          <li><i>I <u>gave</u> it <u>up</u> last year.</i></li>
+        </ul>
+      </li>
+      <li>&ldquo;Both perspectives are valid: semantics asks what words mean, syntax asks how meanings work as words.&rdquo;</li>
+    </ul>
+  </div>
+  <div class="notes">The chapter&rsquo;s check-your-understanding works as a warm-up: in <i>I&rsquo;ll pick up the book</i> vs <i>I&rsquo;ll pick the book up</i>, how do the semantic and syntactic perspectives differ, and why might a dictionary list <i>pick up</i> as one entry while syntax treats it as two words? A footnote worth passing on: phrasal verbs like <i>put up with</i> are often only phrases in the traditional sense of &lsquo;a group of words&rsquo;, not in the technical sense of &lsquo;a syntactic head and its dependents&rsquo;.</div>
+</section>
+
+<!-- 4 · Morphology -->
+<section class="slide">
+  <h2>Morphology: bases, affixes, combining forms</h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;Morphology is the study of how words change their form or category, how they morph.&rdquo; Add <i>-ly</i> to the adjective <i>happy</i> and you get the adverb <i>happily</i>; the noun <i>run</i> comes from the verb <i>run</i> without changing anything at all.</li>
+      <li>&ldquo;Words can be formed of bases and affixes. All words contain at least one base, and most bases are words in their own right.&rdquo; The base of <i>happiness</i> is <i>happy</i>; <i>-ness</i> is an affix, which depends on a base.</li>
+      <li>Some bases can&rsquo;t stand alone: <i>dur</i>, as in <i>durable</i> or <i>duration</i>. &ldquo;<i>Dur</i> is never a word on its own, but nor does it combine with any free bases.&rdquo;</li>
+      <li>Combining forms: <i>bio</i> and <i>ology</i> combine into <i>biology</i>; sometimes with a free base, as in <i>bio-mechanical</i>.</li>
+      <li>The boundary isn&rsquo;t clear-cut: elements like <i>tele-</i> (as in <i>television</i>) or <i>mini-</i> (as in <i>miniskirt</i>) started as combining forms but now function more like prefixes.</li>
+    </ul>
+  </div>
+  <div class="notes">The base/affix relation parallels syntactic heads and dependents, and the parallel extends to the exceptions: just as some heads, such as the verb <i>helped</i>, can&rsquo;t form a sentence on their own, some bases can&rsquo;t stand alone as words. On the fuzzy boundary: true combining forms typically derive from Greek or Latin roots and often combine with other bound forms, while affixes attach to existing words. English, the chapter notes, is relatively impoverished in morphology.</div>
+</section>
+
+<!-- 5 · Derivation and inflection -->
+<section class="slide dense">
+  <h2>Derivation and inflection</h2>
+  <div class="content">
+    <div class="cols">
+      <div class="col">
+        <h3>Derivational morphology</h3>
+        <ul>
+          <li>&ldquo;Creates new words or changes a word&rsquo;s lexical category.&rdquo;</li>
+          <li>Verb-forming suffixes: to describe somebody&rsquo;s character is to <i>characterize</i> them. The most common, in roughly 20&ndash;170 verbs each: <i>-ize</i>/<i>-ise</i>, <i>-en</i>, <i>-ate</i>, <i>-<span class=br>(</span>i<span class=br>)</span>fy</i>.</li>
+          <li>Verb-changing prefixes change meaning, not category: if you <i>overdo</i> something, you do it too much, but both <i>do</i> and <i>overdo</i> are verbs. Most common: <i>re-</i>, <i>over-</i>, <i>un-</i>, <i>mis-</i>, <i>out-</i>.</li>
+          <li>Noun-forming suffixes: <i>openness</i> is the adjective <i>open</i> + the suffix <i>-ness</i>. Most productive: <i>-tion</i>, <i>-ism</i>, <i>-ity</i>, <i>-ness</i>, <i>-ment</i>, <i>-ant</i>, <i>-ship</i>, <i>-age</i>, <i>-ery</i>.</li>
+          <li>About 2,000 nouns end in <i>-tion</i> in the Longman grammar&rsquo;s corpus; only about 50 end in <i>-ery</i>.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Inflectional morphology</h3>
+        <ul>
+          <li>&ldquo;Marks grammatical distinctions without creating new words.&rdquo;</li>
+          <li>The whole English set: the possessive <i>&rsquo;s</i>; the verbal suffixes <i>-s</i>, <i>-ed</i>, and <i>-ing</i>; the plural <i>-s</i> on nouns; the comparative <i>-er</i> and superlative <i>-est</i> on adjectives and adverbs.</li>
+          <li>&ldquo;Unlike derivational morphology, inflectional morphology doesn&rsquo;t create new words or lexical categories.&rdquo;</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="notes">The affix frequencies come from the Longman grammar&rsquo;s 40-million-word corpus (Biber et al. 1999). The <i>-tion</i> vs <i>-ery</i> gap is the chapter&rsquo;s first sighting of a pattern it keeps returning to: a dramatic drop-off between the most frequent items and everything else. The practice box asks students to identify the base and affixes in <i>uncomfortable</i> and to coin three new words with productive <i>-ize</i>.</div>
+</section>
+
+<!-- 6 · Word families, lemmas, shapes, and tokens -->
+<section class="slide dense">
+  <h2>Word families, lemmas, shapes, and tokens</h2>
+  <div class="content">
+    <ul>
+      <li>A <b>word family</b> &ldquo;includes a base word and all its inflectionally and derivationally related words&rdquo;: <i>wide</i>, <i>wider</i>, <i>widest</i>, <i>widely</i>, <i>widen</i>, <i>widens</i>, <i>widened</i>, <i>widening</i>, <i>wideness</i>, <i>widener</i>, <i>wideners</i>, and <i>width</i>.</li>
+      <li>&ldquo;The inflectionally related words belong to a single <b>lemma</b>.&rdquo; The verb lemma <i>widen</i> includes <i>widen</i>, <i>widens</i>, <i>widened</i> (past tense), <i>widened</i> (past participle), and <i>widening</i>. &ldquo;Generally, a lemma is what you look up in the dictionary.&rdquo;</li>
+      <li>&ldquo;Each inflectional or derivational word form is a different <b>shape</b> (<i>type</i> is another commonly used term).&rdquo; In the <i>wide</i> lemma, three shapes: <i>wide</i>, <i>wider</i>, and <i>widest</i>.</li>
+      <li>A <b>word token</b> is &ldquo;a single instance or occurrence of a word in a text or utterance&rdquo;. &ldquo;If an article is 800 words long, it has 800 tokens, even if 56 of those tokens are <i>the</i>.&rdquo;</li>
+      <li>Different counts, different purposes: dictionaries typically count lemmas; vocabulary-size researchers work with word families; text length is measured in tokens.</li>
+    </ul>
+  </div>
+  <div class="notes">Family membership tracks morphological transparency, not etymology alone: <i>industry</i> and <i>industrious</i> clearly belong to the same family, while etymologically related pairs like <i>abyss</i>/<i>abysmal</i> may not be recognized as related by most speakers. Interpreting vocabulary research correctly requires keeping these four counting units apart.</div>
+</section>
+
+<!-- 7 · The wide family (Figure 8.1) -->
+<section class="slide">
+  <h2>The <i>wide</i> family <span class="h2sub">· Figure 8.1</span></h2>
+  <div class="content">
+    <p style="margin:0.3em 0;">One family, <i>wide</i>, unpacked into lemmas (with lexical category), shapes, and contextual tokens:</p>
+    <table>
+      <thead><tr><th>Lemma</th><th>Shape</th><th>Token</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="3"><i>wide</i> (adj)</td><td><i>wide</i></td><td><i>a <u>wide</u> river</i></td></tr>
+        <tr><td><i>wider</i></td><td><i>a <u>wider</u> river</i></td></tr>
+        <tr><td><i>widest</i></td><td><i>the <u>widest</u> river</i></td></tr>
+        <tr><td rowspan="3"><i>widen</i> (verb)</td><td><i>widen</i></td><td><i>to <u>widen</u> the gap</i></td></tr>
+        <tr><td><i>widens</i></td><td><i>the gap <u>widens</u></i></td></tr>
+        <tr><td><i>widened</i></td><td><i>they <u>widened</u> it</i></td></tr>
+        <tr><td><i>width</i> (noun)</td><td><i>width</i></td><td><i>the <u>width</u> of</i></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notes">This reproduces Figure 8.1&rsquo;s tree as a table; the chapter draws it family &#8594; lemma &#8594; shape &#8594; token. The adverb <i>widely</i> and the noun <i>widener</i> also belong to the family, and a footnote adds <i>widespread</i>, <i>wide-ranging</i>, <i>wide-eyed</i>, etc. A good quick check: why does <i>widened</i> appear once here as a shape but twice in the lemma listing on the previous slide?</div>
+</section>
+
+<!-- 8 · The frequency distribution -->
+<section class="slide">
+  <h2>The frequency distribution</h2>
+  <div class="content">
+    <blockquote>&ldquo;Word frequency in English (in fact, in all human languages) follows a stark pattern: a few words dominate, most languish.&rdquo;</blockquote>
+    <table>
+      <thead><tr><th>Word family</th><th>Rank</th><th>Frequency per million words</th></tr></thead>
+      <tbody>
+        <tr><td><i>the</i></td><td>1</td><td>60,800</td></tr>
+        <tr><td><i>you</i></td><td>10</td><td>12,800</td></tr>
+        <tr><td><i>such</i></td><td>100</td><td>900</td></tr>
+        <tr><td><i>purchase</i></td><td>1,000</td><td>90</td></tr>
+        <tr><td><i>negotiate</i></td><td>2,000</td><td>35</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>&ldquo;This pattern, where a few items account for most occurrences, is known as a Zipfian distribution.&rdquo;</li>
+      <li>Frequencies are from the Corpus of Contemporary American English (COCA), using word family counts following Nation.</li>
+    </ul>
+  </div>
+  <div class="notes">This is the chapter&rsquo;s Table 8.1. Different corpora and counting methods yield somewhat different figures, but the dramatic drop-off is consistent across sources. The chapter&rsquo;s strategic-insight box is a good discussion prompt: if <i>the</i> appears 60,800 times per million words but <i>purchase</i> only 90, what does that mean for teaching priorities and vocabulary sequencing?</div>
+</section>
+
+<!-- 9 · Vocabulary size and text coverage -->
+<section class="slide dense">
+  <h2>Vocabulary size and text coverage</h2>
+  <div class="content">
+    <ul>
+      <li>Very roughly: beginning learners know fewer than 1,000 word families; intermediate learners (B1&ndash;B2) up to 5,000; advanced learners up to 8,000; proficient adult speakers 20,000&ndash;35,000 (see Figure 8.2 in the chapter).</li>
+      <li>&ldquo;The most frequent 1,000 word families in English cover approximately 80% of written text. The next 1,000 families add only about 6% more coverage, and the curve continues to flatten.&rdquo; (see Figure 8.3 in the chapter)</li>
+      <li>Comfortable comprehension needs about 98% of the words in a text: about 8,000&ndash;9,000 word families for newspapers, books, and emails. Proper nouns cover about 4% of text, so the real burden is about 7,800 families.</li>
+      <li>Speech is lighter: &ldquo;Just 2,000 families make up most words in everyday English conversation.&rdquo;</li>
+      <li>The gap: 2,000 families give about 86% coverage, &ldquo;well short of the 98% needed for comfortable comprehension.&rdquo;</li>
+    </ul>
+  </div>
+  <div class="notes">This is why intermediate learners struggle with authentic texts: &ldquo;knowing 86% of words falls well short of the 98% needed for comfortable comprehension.&rdquo; The 98% threshold is from Hu &amp; Nation (2000); the proper-noun discount is from Nation. The two figures are charts, so send students to Figure 8.2 (vocabulary size estimates) and Figure 8.3 (the cumulative coverage curve) in the chapter.</div>
+</section>
+
+<!-- 10 · Specialized vocabulary -->
+<section class="slide">
+  <h2>Specialized vocabulary</h2>
+  <div class="content">
+    <ul>
+      <li>Certain genres have their own high-frequency sub-groups of words.</li>
+      <li>The Academic Word List (Coxhead 2000) identifies 570 word families &ldquo;that are particularly common in academic texts but less frequent in general English.&rdquo;</li>
+      <li>The 2,000 most frequent general word families plus the Academic Word List provide approximately 93% coverage of academic texts.</li>
+    </ul>
+  </div>
+  <div class="notes">The chapter&rsquo;s advanced exercises add the genre twist: the Academic Word List provides roughly 10% coverage of academic texts but only about 2% of fiction, while the 2,000 most frequent families provide about 90% coverage of conversation but only 80% of academic writing. Worth asking what that implies about &ldquo;general&rdquo; frequency lists.</div>
+</section>
+
+<!-- 11 · Polysemy and monosemy -->
+<section class="slide">
+  <h2>Polysemy and monosemy</h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;Most common words in English have multiple related meanings; they&rsquo;re polysemous.&rdquo;</li>
+      <li><i>Head</i> can refer to &ldquo;the body part, the leader of an organization, the foam on beer, or the front of a line, and those are just the nouns&rdquo;, related through metaphorical extension of &lsquo;the top or front part of something&rsquo;.</li>
+      <li>Polysemy differs from homonymy, &ldquo;where unrelated words happen to share the same form&rdquo;: <i>bank</i> (financial institution) and <i>bank</i> (river&rsquo;s edge) are homonyms.</li>
+      <li>The chapter&rsquo;s general pattern: &ldquo;common words tend to develop multiple meanings through metaphorical and metonymic extension. Less frequent words are more likely to be monosemous, having a single, specific meaning.&rdquo;</li>
+    </ul>
+  </div>
+  <div class="notes">The chapter&rsquo;s practical-application box: why might high-frequency words like <i>get</i>, <i>take</i>, or <i>make</i> be particularly challenging for learners, and how does polysemy relate to the frequency patterns just discussed? It also recalls the fallacy of monosemy from earlier in the book: don&rsquo;t assume one word, one meaning.</div>
+</section>
+
+<!-- 12 · Collocations -->
+<section class="slide">
+  <h2>Collocations</h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;Words often occur in predictable combinations called collocations.&rdquo;</li>
+      <li>We <i>make</i> a decision but <i>take</i> a break (not <i>*take a decision</i> or <i>*make a break</i> in most varieties).</li>
+      <li>We say <i>heavy rain</i> (not <i>*strong rain</i>) but <i>strong wind</i> (not <i>*heavy wind</i>).</li>
+      <li>Collocations run on a continuum:
+        <ul>
+          <li>free combinations: <i>red car</i> is entirely compositional; any colour can modify <i>car</i></li>
+          <li>fixed idioms: <i>kick the bucket</i> (meaning &lsquo;die&rsquo;)</li>
+          <li>&ldquo;Most collocations fall somewhere in between, showing preferences rather than absolute restrictions.&rdquo;</li>
+        </ul>
+      </li>
+      <li>Corpus linguists use statistical methods to find &ldquo;word combinations that occur together more often than we&rsquo;d expect by chance.&rdquo;</li>
+    </ul>
+  </div>
+  <div class="notes">A footnote names the usual statistical measures: mutual information (MI) and t-scores, which quantify the strength of word associations. The chapter frames collocation as the partially formulaic side of language: syntax provides the structure for combining words; usage patterns create preferences among the combinations.</div>
+</section>
+
+<!-- 13 · Idioms and formulaic language -->
+<section class="slide dense">
+  <h2>Idioms and formulaic language</h2>
+  <div class="content">
+    <ul>
+      <li>&ldquo;Idioms are expressions whose meaning can&rsquo;t be derived from the meanings of their component words&rdquo;: <i>spill the beans</i> (&lsquo;reveal a secret&rsquo;), <i>under the weather</i> (&lsquo;ill&rsquo;), <i>a piece of cake</i> (&lsquo;something easy&rsquo;).</li>
+      <li>&ldquo;Corpus studies show that individual idioms occur relatively infrequently. Even seemingly common idioms like <i>hit the jackpot</i> appear rarely.&rdquo; A high-investment, low-payoff corner of vocabulary.</li>
+      <li>Other formulaic types:
+        <ul>
+          <li>phrasal verbs: <i>give up</i>, <i>look after</i>; some, like <i>put down</i>, are semantically transparent</li>
+          <li>pragmatic formulas: <i>how do you do</i>, <i>nice to meet you</i></li>
+          <li>discourse markers: <i>on the other hand</i>, <i>as a matter of fact</i></li>
+        </ul>
+      </li>
+      <li>Construction grammar&rsquo;s view: &ldquo;everything, from single morphemes to sentence patterns, counts as a construction, a learned pairing of form and meaning&rdquo;: <i>kick the bucket</i>, the V + <i>up</i> pattern, the word <i>dog</i>, even the plural <i>-s</i>.</li>
+    </ul>
+  </div>
+  <div class="notes">On the construction-grammar view, language knowledge consists of thousands of constructions rather than words plus rules for combining them, and vocabulary is all these stored form&ndash;meaning pairings, regardless of size or complexity. The cultural and contextual factors behind idiom interpretation connect to the pragmatics chapter.</div>
+</section>
+
+<!-- 14 · Vocabulary and syntax -->
+<section class="slide dense">
+  <h2>Vocabulary and syntax</h2>
+  <div class="content">
+    <p style="margin:0.3em 0;">&ldquo;Words carry information about their syntactic behaviour, and syntactic structures constrain which words can appear where.&rdquo;</p>
+    <p style="margin:0.4em 0 0.1em;"><span class="sc">Complementation</span> · verbs specify what kinds of <span class="fn">complements</span> they can take</p>
+    <ul>
+      <li><i>Sleep</i> is intransitive: <i>The baby slept</i> (*<i>The baby slept the bed</i>)</li>
+      <li><i>Devour</i> is transitive: <i>The lion devoured the antelope</i> (*<i>The lion devoured</i>)</li>
+      <li><i>Give</i> is ditransitive: <i>She gave him a book</i> or <i>She gave a book to him</i></li>
+      <li>&ldquo;Knowledge of complementation patterns is vocabulary knowledge, and it&rsquo;s not limited to verbs.&rdquo;</li>
+    </ul>
+    <p style="margin:0.4em 0 0.1em;"><span class="sc">Selectional restrictions</span> · &ldquo;semantic constraints on what can fill their argument positions&rdquo;</p>
+    <ul>
+      <li><i>Elapse</i> requires a time period as its <span class="fn">subject</span>:
+        <ul>
+          <li><i>Three hours elapsed before the rescue team arrived.</i></li>
+          <li><i>*The committee elapsed before the rescue team arrived.</i></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="notes">Complementation picks up the verb-complementation discussion from the verbs chapter; the point here is that these patterns are part of knowing the word. Selectional restrictions &ldquo;reflect the semantic requirements of predicates and contribute to the overall well-formedness of sentences.&rdquo; The advanced exercises reuse both starred examples to ask what &ldquo;knowing a word&rdquo; really covers.</div>
+</section>
+
+<!-- 15 · Common pitfalls -->
+<section class="slide dense">
+  <h2>Common pitfalls</h2>
+  <div class="content">
+    <div class="cols">
+      <div class="col">
+        <h3>The semantic set trap</h3>
+        <ul>
+          <li>Teaching words in semantic sets (colours, kitchen utensils, zoo animals, emotions) &ldquo;actually impedes learning&rdquo;: teach <i>red</i>, <i>blue</i>, <i>green</i>, and <i>purple</i> together and learners remember &ldquo;it was a colour&rdquo; but struggle to recall which.</li>
+          <li>Teaching <i>make</i>/<i>do</i> collocations together (<i>make a decision</i>, <i>do homework</i>) often results in more errors than teaching them separately.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>The frequency blindness problem</h3>
+        <ul>
+          <li>Textbooks include words like <i>archipelago</i> or <i>obsequious</i> because they fit a thematic unit or appear on a test.</li>
+          <li>&ldquo;Even seemingly &lsquo;common&rsquo; words can be deceptive: <i>humble</i> feels familiar to proficient speakers but falls outside the most frequent 5,000 words.&rdquo;</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>The idiom fixation</h3>
+        <ul>
+          <li>&ldquo;While idioms as a class are common, individual idioms are vanishingly rare.&rdquo; Learners might never encounter <i>kick the bucket</i> in years of English use.</li>
+          <li>Some phrasal verbs, like <i>get up</i> or <i>look for</i>, are genuinely high-frequency; others, like <i>come across as</i> or <i>come down with</i>, are so rare that teaching them is a poor use of limited instructional time.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="notes">The semantic-set finding is well replicated (Finkbeiner &amp; Nicol 2003; Waring 1997): &ldquo;The similar meanings create interference rather than reinforcement&rdquo;, and the cognitive load of distinguishing similar items outweighs any organizational benefit. The frequency point is an opportunity-cost argument: every minute spent on <i>humble</i> is a minute not spent on the most frequent 2,000 families.</div>
+</section>
+
+<!-- 16 · What helps instead -->
+<section class="slide">
+  <h2>What helps instead</h2>
+  <div class="content">
+    <blockquote>&ldquo;The most important advice is quite simply and boringly this: learning the most common meaning of the most common vocabulary has a shockingly good return on study time.&rdquo;</blockquote>
+    <ul>
+      <li>The chapter&rsquo;s frequency data provides a principled basis for vocabulary selection.</li>
+      <li>Morphology adds leverage: &ldquo;If learners know the most common prefixes and suffixes, they can decode thousands of words they&rsquo;ve never seen before.&rdquo;</li>
+      <li>&ldquo;Knowing that <i>-tion</i> creates nouns from verbs is infinitely more useful than knowing a dozen rare idioms.&rdquo;</li>
+    </ul>
+  </div>
+  <div class="notes">The self-assessment box makes a good exit ticket: can students explain the difference between word families and lemmas, say why frequency follows a Zipfian distribution, identify morphological processes in unfamiliar words, and explain why semantic sets can impede learning? If not, the chapter says, review the relevant sections.</div>
+</section>
+
+<!-- 17 · Activity -->
+<section class="slide dense">
+  <h2>Activity: frequency and comprehension</h2>
+  <div class="content">
+    <ol>
+      <li>Here&rsquo;s a sentence with some words replaced by nonsense words:<br>
+        <i>The scientist <u>vexored</u> that the <u>blentic</u> samples showed unusual <u>tripheration</u> patterns.</i>
+        <ul>
+          <li>Even without knowing the nonsense words, what can you infer about their meanings? How?</li>
+          <li>What does this tell us about the relationship between high-frequency words (like <i>the</i>, <i>that</i>, <i>showed</i>) and comprehension?</li>
+        </ul>
+      </li>
+      <li><i>The</i> appears about 60,800 times per million words, while <i>purchase</i> appears three orders of magnitude less frequently. Calculate roughly how many pages you&rsquo;d have to read before encountering them in a 300-page novel (assume 100,000 words). What does this dramatic difference tell us about how vocabulary is distributed in English?</li>
+      <li>An advanced learner knows 5,000 word families but struggles with newspaper articles. Using the coverage data from this chapter, explain why 5,000 families might be insufficient for comfortable reading.</li>
+    </ol>
+  </div>
+  <div class="notes">This is the chapter&rsquo;s frequency-and-comprehension exercise; the chapter provides no answer key for it. Steer item 1 toward what the surrounding high-frequency words reveal, item 2 back to Table 8.1, and item 3 back to the coverage figures and the 98% threshold.</div>
+</section>
+
+<!-- 18 · Key terms · read the chapter -->
+<section class="slide">
+  <h2>Key terms · read the chapter</h2>
+  <div class="content">
+    <p><span class="sc">Word structure</span>: morphology · base · affix · combining form · derivation · inflection</p>
+    <p><span class="sc">Counting words</span>: word family · lemma · shape (type) · word token</p>
+    <p><span class="sc">Meaning and use</span>: polysemy · homonymy · monosemy · collocation · idiom · formulaic language · construction</p>
+    <p><span class="sc">Syntax links</span>: complementation · selectional restrictions · Zipfian distribution</p>
+    <p class="muted" style="margin-top:1em;">Chapter 8 sections: Introduction · What&rsquo;s a word · Word frequency and distribution · Form, meaning, and use · Vocabulary and syntax · Pedagogical implications and common pitfalls · Summary</p>
+    <p style="margin-top:1em;">Download the book (free, CC BY 4.0): <a href="https://langsci-press.org/catalog/book/555">langsci-press.org/catalog/book/555</a></p>
+    <div class="footerline">CC BY 4.0 · Reynolds, Brett. 2026. <i>Language Landscapes: The ESL teacher&rsquo;s guide to how English works</i>. Berlin: Language Science Press. DOI 10.5281/zenodo.20612113</div>
+  </div>
+  <div class="notes">The chapter&rsquo;s closing charge: &ldquo;The next time you look at a textbook&rsquo;s vocabulary list, you have the tools to ask whether it&rsquo;s organized around frequency or around semantic sets, whether the target words are common enough to justify the time, and whether the morphological patterns in the selection could do more work than the individual items.&rdquo; Left for the chapter itself: the epigraph, Figures 8.2 and 8.3, the remaining exercise boxes, and the advanced exercises.</div>
+</section>
+
+<div class="chrome brand">Language Landscapes · Chapter 8</div>
+<div class="chrome counter" id="counter">1 / 18</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var counter = document.getElementById('counter');
+  var cur = 0;
+
+  function show(n) {
+    if (n < 0) n = 0;
+    if (n > slides.length - 1) n = slides.length - 1;
+    slides[cur].classList.remove('active');
+    cur = n;
+    slides[cur].classList.add('active');
+    counter.textContent = (cur + 1) + ' / ' + slides.length;
+    if (history.replaceState) history.replaceState(null, '', '#' + (cur + 1));
+  }
+
+  var fromHash = parseInt(location.hash.slice(1), 10);
+  slides[0].classList.add('active');
+  show(isNaN(fromHash) ? 0 : fromHash - 1);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+        e.preventDefault(); show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); show(cur - 1); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(slides.length - 1); break;
+      case 's': case 'S':
+        document.body.classList.toggle('show-notes'); break;
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var sel = window.getSelection();
+    if (sel && sel.toString().length > 0) return;
+    if (e.clientX > window.innerWidth / 2) { show(cur + 1); } else { show(cur - 1); }
+  });
+})();
+</script>
+</body>
+</html>

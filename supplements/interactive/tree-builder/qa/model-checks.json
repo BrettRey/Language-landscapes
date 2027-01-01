@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-10-04T16:40:10.903Z",
+  "checks": [
+    "Source-tree bracket transcription: very-happy",
+    "Source-tree bracket transcription: about-it",
+    "Source-tree bracket transcription: very-happy-about-it",
+    "Source-tree bracket transcription: my-breakfast",
+    "Top-down construction produces the same source analysis as bottom-up grouping",
+    "Cycles, lexical parents, wrong label kinds, root functions, and word deletion rejected atomically",
+    "Grouping cannot silently skip or reorder words",
+    "Every non-head word function gets the word/phrase principle, not a book-matching verdict",
+    "A verb heading an adjective phrase is identified as an internal inconsistency",
+    "Legacy noun and verb subclass labels migrate without changing the saved structure or input"
+  ]
+}

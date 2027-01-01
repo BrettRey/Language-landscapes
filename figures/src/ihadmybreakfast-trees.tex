@@ -1,0 +1,39 @@
+% Source for the six-step top-down tree of "I had my breakfast"
+% (chapters/06 trees.tex, figures/ihadmybreakfast{,2,3,4,5,6}.pdf).
+%
+% Build one stage N (1--6) from this directory:
+%   pdflatex -jobname=stageN "\def\stage{N}\input{ihadmybreakfast-trees.tex}"
+% then copy stageN.pdf to ../ihadmybreakfastN.pdf (stage 1 -> ../ihadmybreakfast.pdf).
+%
+% pdflatex rather than XeLaTeX: mathptmx and helvet give the same Nimbus Roman
+% and Nimbus Sans fonts as the tool-generated originals, so redrawn stages
+% match the ones kept.
+%
+% 2026-09-30: stages 5 and 6 redrawn from this file. The previous versions drew
+% "I helped you" while the text walks through "I had my breakfast". Stages 1--4
+% in ../ are still the originals; this file reproduces them.
+\documentclass[border=14.3pt]{standalone}
+\usepackage{mathptmx}  % Nimbus Roman, as in the original figures
+\usepackage{helvet}    % Nimbus Sans
+\usepackage{forest}
+\linespread{0.94}  % spacing, margins and s/l sep matched to the originals
+\newcommand{\Node}[2]{\textsf{#1:}\\{#2}}
+\newcommand{\Head}[1]{\Node{Head}{#1}}
+\newcommand{\Subj}[1]{\Node{Subj}{#1}}
+\newcommand{\Obj}[1]{\Node{Obj}{#1}}
+\newcommand{\Det}[1]{\Node{Det}{#1}}
+\newcommand{\Npro}{N\textsubscript{\textsc{pro}}}
+\forestset{cgel/.style={for tree={align=center, parent anchor=south,
+  child anchor=north, l sep=17.8pt, s sep=9pt, inner sep=1pt},
+  where n children=0{font=\itshape, tier=word}{}}}
+\begin{document}
+\ifcase\stage\or
+\begin{forest} cgel [Clause [\Subj{NP}, font=\upshape]] \end{forest}\or
+\begin{forest} cgel [Clause [\Subj{NP} [\Head{\Npro}, font=\upshape]]] \end{forest}\or
+\begin{forest} cgel [Clause [\Subj{NP} [\Head{\Npro} [I]]]] \end{forest}\or
+\begin{forest} cgel [Clause [\Subj{NP} [\Head{\Npro} [I]]] [\Head{VP}, font=\upshape, tier=]] \end{forest}\or
+\begin{forest} cgel [Clause [\Subj{NP} [\Head{\Npro} [I]]] [\Head{VP} [\Head{V} [had]] [, phantom]]] \end{forest}\or
+\begin{forest} cgel [Clause [\Subj{NP} [\Head{\Npro} [I]]]
+  [\Head{VP} [\Head{V} [had]] [\Obj{NP} [\Det{NP} [\Head{\Npro} [my]]] [\Head{N} [breakfast]]]]] \end{forest}
+\fi
+\end{document}

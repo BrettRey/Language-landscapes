@@ -1,0 +1,19 @@
+{
+  "publishedAt": "2026-10-04T16:44:44.648665+00:00",
+  "status": "published and verified",
+  "url": "https://brettreynolds.ca/language-landscapes/tree-builder/",
+  "hub": "https://brettreynolds.ca/language-landscapes/",
+  "websiteCommit": "ac487b8b6b591130a1087fa2518a3be647397854",
+  "authorization": "Brett, 2026-10-04: N rather than N_pro is fine, same with V_aux. Otherwise it looks good. Let’s add it to the website.",
+  "publicPayload": "Seven application files and the book hub link; eight website files total",
+  "sourceManuscriptChanged": false,
+  "evidence": [
+    "qa/build-record.json",
+    "qa/source-check.json",
+    "qa/model-checks.json",
+    "qa/browser-checks.json",
+    "qa/publication-browser-local.json",
+    "qa/publication-browser-live.json",
+    "qa/publication-live-hashes.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-10-04T16:44:04.181Z",
+  "url": "https://brettreynolds.ca/language-landscapes/tree-builder/",
+  "checks": [
+    "Six word categories, with N and V and no subclass palette entries",
+    "Legacy saved tree, undo, redo, hints, worked answer, and canvas height survive migration",
+    "Migrated undo and redo restore the corresponding analyses",
+    "All four worked trees render with simplified labels",
+    "Book navigation and mobile page width verified",
+    "Live book hub opens the published builder"
+  ],
+  "errors": []
+}

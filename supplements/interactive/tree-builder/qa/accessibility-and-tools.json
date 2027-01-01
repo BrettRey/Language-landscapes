@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-10-04T16:40:12.867Z",
+  "checks": [
+    "Completed very happy using only Tab, Enter, and Space; no pointer or native-select workaround",
+    "Keyboard resizing changes the workspace height and survives reload",
+    "Pointer resize handle expands the actual canvas",
+    "Fit tree height exposes the complete tree vertically",
+    "At 200% text size, labels and tree geometry enlarge together without clipping or page overflow",
+    "Four optional tools pass mock registration, valid transitions, and atomic invalid-input checks (native registry not available)",
+    "Word labelled Subj gets a direct head/phrase explanation; both nodes can be located",
+    "V heading AdjP gets an internal-consistency explanation before source comparison",
+    "Phrase-function feedback explains the actual modifying relationship",
+    "Completed about it with touch taps, including grouping and functions",
+    "No runtime errors in keyboard, touch, resize, or tool scenarios"
+  ],
+  "runtimeErrors": [],
+  "nativeWebMCPVerified": false,
+  "toolValidation": "Injected registry contract check only",
+  "simulatedInput": true
+}

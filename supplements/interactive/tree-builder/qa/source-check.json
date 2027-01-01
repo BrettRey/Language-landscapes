@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-04T16:42:43.550199+00:00",
+  "sourceFiles": {
+    "chapters/06 trees.tex": "4f1da70254f79490465ec47984f484b8036ae8af0f8e6fcc5e285bbf8150447e",
+    "figures/veryhappy.pdf": "5dc10eab8639e78077b81ba73bb8f55256a1b68a075589b953febd988c663b48",
+    "figures/aboutit.pdf": "ca0e7c3f9db36571d27cf73bd61f7f22bf9e18b566fef3d7de04fcc95b0d3dd9",
+    "figures/veryhappyaboutit.pdf": "79b0acd4d0ea9925dea78f98dfbd6787e9f26f932c6bc805f394e68a9b8a9aeb",
+    "figures/ihadmybreakfast6.pdf": "7616a503becc9b8346423070f579089da3fa8142e47efb0d6b0716f0d026199b",
+    "figures/src/ihadmybreakfast-trees.tex": "01baaa11e2d47d62a528d8040d5b67b42d0311627249952b123bd6031e70b2e0"
+  },
+  "actualFiguresRenderedAndInspected": true,
+  "transcriptionCheck": "qa/model-checks.json; source figure structures with Brett-approved N/V labels omitting subclass subscripts",
+  "importantConventions": [
+    "Function above category",
+    "N for pronouns, V for auxiliaries (Brett requested omission of subclass subscripts)",
+    "One-word phrases retained",
+    "Obj in about it",
+    "NP headed by my functions as Det",
+    "Clause headed by VP",
+    "Words head phrases"
+  ],
+  "localAssets": "pass"
+}

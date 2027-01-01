@@ -1,0 +1,2092 @@
+{
+  "method": "Book subject-index entries, with explicit teaching passages for glossary terms indexed under broader labels; quiz and glossary wording unchanged.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Some key concepts, terms, and ways of thinking about English grammar",
+      "source": "chapters/01 key concepts.tex",
+      "sha256": "ce2b75ea6c397d5a7d75d1fd5e05a0df25223fc19fee94ee4323a196610b39ac"
+    },
+    {
+      "number": 2,
+      "title": "Standards, Standard Englishes, and what to teach",
+      "source": "chapters/02 standards.tex",
+      "sha256": "124fc0fe02c3801181d86124029551a2e547f90f64866db3df92933ab01f21f4"
+    },
+    {
+      "number": 3,
+      "title": "Categories and functions: An overview",
+      "source": "chapters/03 categories and functions.tex",
+      "sha256": "99b1c7b867438a767e5889a5bb90eec893d28ba07595d563316050129340418a"
+    },
+    {
+      "number": 4,
+      "title": "Adverbs and prepositions",
+      "source": "chapters/04 advPs and PPs.tex",
+      "sha256": "8d3bdcf5b766f7483eab4691d5a2bc6947401bfd63b22a00089928d0b26aef3f"
+    },
+    {
+      "number": 5,
+      "title": "Verbs, Tense, and Aspect",
+      "source": "chapters/05 Verbs, tense, and aspect.tex",
+      "sha256": "c172fd7970c95eeff72bb4063ca47d11ee5068c6aaa5f6b7fce488beef3575a2"
+    },
+    {
+      "number": 6,
+      "title": "Syntax trees",
+      "source": "chapters/06 trees.tex",
+      "sha256": "402e8d35caba550ca11afdc225b8b369eb3c364d6e429c9f17d443cbf4480428"
+    },
+    {
+      "number": 7,
+      "title": "Speech and the sound system",
+      "source": "chapters/07 the sound system.tex",
+      "sha256": "21b843b5ee6cf6e53409b48ec3be8fb329823d37d0b50769c16730ea3d0bc45c"
+    },
+    {
+      "number": 8,
+      "title": "Analyzing vocabulary",
+      "source": "chapters/08 vocabulary.tex",
+      "sha256": "4e196622dc0bcaf4a65ad90398d8e35ac02e76991a5dfbe677274980a623c56e"
+    },
+    {
+      "number": 9,
+      "title": "The writing system",
+      "source": "chapters/09 writing system.tex",
+      "sha256": "34182e49035ede6cec85018ba8a89ab28dcafdce54341acd299b36f4fe65ee73"
+    },
+    {
+      "number": 10,
+      "title": "Questions and interrogatives",
+      "source": "chapters/10 questions and interrogatives.tex",
+      "sha256": "262657743b88fb3448e4b653c051dda0d8f4efa640dbe9f7a6de05516c8baa07"
+    },
+    {
+      "number": 11,
+      "title": "Negation",
+      "source": "chapters/11 negation.tex",
+      "sha256": "fe193678137dc2b0ad22da6a4a2dc67b30fe18350873d0977704a3f7fb645450"
+    },
+    {
+      "number": 12,
+      "title": "Categories, functions, and constructions",
+      "source": "chapters/12 more categories and functions.tex",
+      "sha256": "e6dd73ad233aca903a955ccdd7cc0310c4bea6030323a74a76f4c888656aa74d"
+    },
+    {
+      "number": 13,
+      "title": "Fluency and flow",
+      "source": "chapters/13 fluency.tex",
+      "sha256": "c843e0b424d2d397973f2c7e8d1186c2ee8b89049f552dd003962f590723b30e"
+    },
+    {
+      "number": 14,
+      "title": "Information packaging",
+      "source": "chapters/14 information packaging.tex",
+      "sha256": "38b0f267ce3370a4c93e7e4abd0c5ff61fdf08c42c7311b79d92616587377ceb"
+    },
+    {
+      "number": 15,
+      "title": "Coherence and cohesion",
+      "source": "chapters/15 coherence and cohesion.tex",
+      "sha256": "9d48c02b2d8ac677a0e726102778be9e5ab8cc58adabad75105ef12f28f1cdf1"
+    },
+    {
+      "number": 16,
+      "title": "Pragmatics",
+      "source": "chapters/16 pragmatics.tex",
+      "sha256": "78e1790823e5955a17d9cc8fd381243b4f4247892b2a03b3261f605197a7d107"
+    },
+    {
+      "number": 17,
+      "title": "Conversations",
+      "source": "chapters/17 conversation.tex",
+      "sha256": "42e501be5e3aab632268d28a61d426584cdbb6df3f5c5bc1e7327e292ae7b277"
+    },
+    {
+      "number": 18,
+      "title": "Subordination and Coordination",
+      "source": "chapters/18 subordination and coordination.tex",
+      "sha256": "1412d97779329d2929a1d8547a20499929bc734d5064618e7e949ebf7a545475"
+    },
+    {
+      "number": 19,
+      "title": "Relative constructions",
+      "source": "chapters/19 relatives.tex",
+      "sha256": "9eea7f2a079f0334cdd299108389f7091d030359359082cdeb629fd43695f70c"
+    },
+    {
+      "number": 20,
+      "title": "The Nature of Grammaticality",
+      "source": "chapters/20 grammaticality.tex",
+      "sha256": "725d03af365aeffcba7d566636e1aa934caf0913b96293380e938d042dfd5d0e"
+    }
+  ],
+  "terms": {
+    "adjective phrase (AdjP)": {
+      "chapters": [
+        1,
+        3,
+        4,
+        6,
+        12
+      ],
+      "index_entries": {
+        "adjective, adjective phrase (adjp)!as modifier in np": [
+          1
+        ],
+        "adjective, adjective phrase (adjp)": [
+          3,
+          4,
+          6
+        ],
+        "adjective, adjective phrase (adjp)!characteristics of": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!denotation of (properties, characteristics)": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!head": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!as modifier (in np and adjp)": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!as complement (in vp and pp)": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!tests for (complement to be, become, seem)": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!tests for (modification by very, too, so)": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!gradability of (-er/-est, more/most)": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!formation of adverb from (-ly)": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!vs determinative": [
+          3
+        ],
+        "adjective, adjective phrase (adjp)!as modifier": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "adverb phrase (AdvP)": {
+      "chapters": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        12,
+        18
+      ],
+      "index_entries": {
+        "adverb, adverb phrase (advp)": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "adverb, adverb phrase (advp)!as modifier": [
+          12
+        ],
+        "adverb, adverb phrase (advp)!as@as (degree)": [
+          18
+        ]
+      },
+      "additional_passages": {
+        "1": "01 key concepts.tex:448; adverb phrases modifying VPs"
+      }
+    },
+    "affixal negation": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {
+        "negation!affixal": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "agreement": {
+      "chapters": [
+        1,
+        3,
+        12
+      ],
+      "index_entries": {
+        "agreement!subject-verb": [
+          1,
+          3,
+          12
+        ],
+        "agreement!and third person singular": [
+          1
+        ],
+        "agreement!pronoun-possessor (english vs french)": [
+          3
+        ],
+        "agreement!and coordination": [
+          12
+        ],
+        "agreement!as a test for subjecthood": [
+          12
+        ],
+        "agreement!complications and exceptions": [
+          12
+        ],
+        "agreement!determiner-head": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "allophone": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "allophone": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "assimilation": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "assimilation!progressive": [
+          7
+        ],
+        "assimilation!in connected speech": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "attributive modifier": {
+      "chapters": [
+        12
+      ],
+      "index_entries": {},
+      "additional_passages": {
+        "12": "12 more categories and functions.tex:793; attributed red-door example"
+      }
+    },
+    "auxiliary verb": {
+      "chapters": [
+        1,
+        5,
+        10,
+        11
+      ],
+      "index_entries": {
+        "auxiliary verb": [
+          1,
+          5,
+          10
+        ],
+        "auxiliary verb!nicer properties": [
+          1,
+          5,
+          10
+        ],
+        "auxiliary verb!as head": [
+          5
+        ],
+        "auxiliary verb!and inversion": [
+          10
+        ],
+        "auxiliary verb!position of": [
+          10
+        ],
+        "auxiliary verb!negative form": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "clause": {
+      "chapters": [
+        1,
+        3,
+        5,
+        10,
+        18,
+        19
+      ],
+      "index_entries": {
+        "clause!headed by verb phrase": [
+          1
+        ],
+        "clause": [
+          3,
+          5
+        ],
+        "clause!type and inversion": [
+          5,
+          10
+        ],
+        "clause!matrix": [
+          18
+        ],
+        "clause!main": [
+          18
+        ],
+        "clause!subordinate": [
+          18
+        ],
+        "clause!supplement": [
+          19
+        ]
+      },
+      "additional_passages": {}
+    },
+    "clausal negation": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {
+        "negation!clausal": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "code-switching": {
+      "chapters": [
+        2,
+        20
+      ],
+      "index_entries": {
+        "code-switching!and grammaticality": [
+          2
+        ],
+        "code-switching!example of": [
+          2
+        ],
+        "code-switching": [
+          20
+        ]
+      },
+      "additional_passages": {}
+    },
+    "coda": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "coda": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "complement selection": {
+      "chapters": [
+        4
+      ],
+      "index_entries": {
+        "preposition, preposition phrase (pp)!selection of (collocation)": [
+          4
+        ]
+      },
+      "additional_passages": {}
+    },
+    "complementation": {
+      "chapters": [
+        3,
+        4,
+        5,
+        6,
+        12,
+        18
+      ],
+      "index_entries": {
+        "complement, complementation!defined": [
+          3
+        ],
+        "complement, complementation": [
+          4,
+          5,
+          6,
+          12
+        ],
+        "complement, complementation!in pp": [
+          4,
+          12,
+          18
+        ],
+        "complement, complementation!in clause/vp": [
+          5,
+          12
+        ],
+        "complement, complementation!vs modifier": [
+          12
+        ],
+        "complement, complementation!in np": [
+          12,
+          18
+        ],
+        "complement, complementation!in np!pp complements": [
+          12
+        ],
+        "complement, complementation!in np!clausal complements": [
+          12
+        ],
+        "complement, complementation!in np!vp complements": [
+          12
+        ],
+        "complement, complementation!in adjp": [
+          12,
+          18
+        ],
+        "complement, complementation!in adjp!pp complements": [
+          12
+        ],
+        "complement, complementation!in adjp!clausal complements": [
+          12
+        ],
+        "complement, complementation!in adjp!vp complements": [
+          12
+        ],
+        "complement, complementation!predicative complement": [
+          12
+        ],
+        "complement, complementation!in vp": [
+          18
+        ],
+        "complement, complementation!externalized": [
+          18
+        ],
+        "complement, complementation!coordination": [
+          18
+        ]
+      },
+      "additional_passages": {}
+    },
+    "connected speech": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "connected speech": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "construction": {
+      "chapters": [
+        12,
+        20
+      ],
+      "index_entries": {
+        "construction": [
+          12
+        ],
+        "construction!conditional coordination": [
+          12
+        ],
+        "construction!one more@one more": [
+          12
+        ],
+        "construction!resultative": [
+          12
+        ],
+        "construction!light verb": [
+          12
+        ],
+        "construction!serial verb constructions": [
+          12
+        ],
+        "construction!predicative complement": [
+          12
+        ],
+        "construction!spray/load@spray/load alternation": [
+          12
+        ],
+        "construction!defined": [
+          20
+        ]
+      },
+      "additional_passages": {}
+    },
+    "coordination test": {
+      "chapters": [
+        4,
+        6,
+        18
+      ],
+      "index_entries": {
+        "coordination!test": [
+          6
+        ],
+        "coordination!functional identity": [
+          18
+        ]
+      },
+      "additional_passages": {
+        "4": "04 advPs and PPs.tex:302; Test 3: Coordination patterns"
+      }
+    },
+    "counter-example": {
+      "chapters": [
+        1
+      ],
+      "index_entries": {
+        "counter-example": [
+          1
+        ]
+      },
+      "additional_passages": {}
+    },
+    "defective verb": {
+      "chapters": [
+        1,
+        5
+      ],
+      "index_entries": {
+        "defective verb": [
+          1,
+          5
+        ]
+      },
+      "additional_passages": {}
+    },
+    "definiteness": {
+      "chapters": [
+        3,
+        15
+      ],
+      "index_entries": {
+        "definiteness!defined": [
+          3
+        ],
+        "definiteness!test for": [
+          3
+        ],
+        "definiteness!as issue for learners": [
+          3
+        ],
+        "definiteness": [
+          15
+        ]
+      },
+      "additional_passages": {}
+    },
+    "dependent": {
+      "chapters": [
+        1,
+        3,
+        6
+      ],
+      "index_entries": {
+        "dependent (dep)": [
+          1,
+          6
+        ],
+        "dependent (dep)!defined": [
+          3
+        ]
+      },
+      "additional_passages": {}
+    },
+    "determiner": {
+      "chapters": [
+        1,
+        3,
+        12
+      ],
+      "index_entries": {
+        "determiner (det)!and countability": [
+          1
+        ],
+        "determiner (det)!defined": [
+          3
+        ],
+        "determiner (det)": [
+          12
+        ],
+        "determiner (det)!position in np": [
+          12
+        ],
+        "determiner (det)!vs determinative (category)": [
+          12
+        ],
+        "determiner (det)!history of the term": [
+          12
+        ],
+        "determiner (det)!categories functioning as determiners": [
+          12
+        ],
+        "determiner (det)!categories functioning as determiners!possessive np": [
+          12
+        ],
+        "determiner (det)!agreement and concord": [
+          12
+        ],
+        "determiner (det)!agreement and concord!number agreement": [
+          12
+        ],
+        "determiner (det)!agreement and concord!gender agreement": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "determinative": {
+      "chapters": [
+        3,
+        12
+      ],
+      "index_entries": {
+        "determinative, determinative phrase (dp)": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!vs determiner (function)": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!vs adjective": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!vs pronoun": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!and definiteness": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!as determiner": [
+          12
+        ],
+        "determinative, determinative phrase (dp)!as modifier": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "determinative phrase (DP)": {
+      "chapters": [
+        3,
+        12
+      ],
+      "index_entries": {
+        "determinative, determinative phrase (dp)": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!vs determiner (function)": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!vs adjective": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!vs pronoun": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!and definiteness": [
+          3
+        ],
+        "determinative, determinative phrase (dp)!as determiner": [
+          12
+        ],
+        "determinative, determinative phrase (dp)!as modifier": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "direct object": {
+      "chapters": [
+        5,
+        12
+      ],
+      "index_entries": {
+        "object (obj)!direct": [
+          5,
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "downward-entailing context": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {},
+      "additional_passages": {
+        "11": "11 negation.tex:649; downward-entailing explanation"
+      }
+    },
+    "fallacy of monosemy": {
+      "chapters": [
+        2,
+        3,
+        8,
+        12,
+        16,
+        20
+      ],
+      "index_entries": {
+        "fallacy of monosemy": [
+          2,
+          3,
+          8,
+          12,
+          16,
+          20
+        ]
+      },
+      "additional_passages": {}
+    },
+    "flexible-complement view": {
+      "chapters": [
+        4
+      ],
+      "index_entries": {
+        "preposition, preposition phrase (pp)!flexible-complement view": [
+          4
+        ]
+      },
+      "additional_passages": {}
+    },
+    "form–meaning pairing": {
+      "chapters": [
+        2,
+        20
+      ],
+      "index_entries": {
+        "form-meaning!pairing": [
+          2,
+          20
+        ],
+        "form-meaning!pairing!contradictory": [
+          2
+        ]
+      },
+      "additional_passages": {}
+    },
+    "functional overlap": {
+      "chapters": [
+        3
+      ],
+      "index_entries": {
+        "many-to-many relationships!between categories and functions": [
+          3
+        ]
+      },
+      "additional_passages": {}
+    },
+    "gradability": {
+      "chapters": [
+        3
+      ],
+      "index_entries": {
+        "adjective, adjective phrase (adjp)!gradability of (-er/-est, more/most)": [
+          3
+        ]
+      },
+      "additional_passages": {}
+    },
+    "grammaticality": {
+      "chapters": [
+        2,
+        20
+      ],
+      "index_entries": {
+        "grammaticality": [
+          2,
+          20
+        ],
+        "grammaticality!questioning of": [
+          2
+        ],
+        "grammaticality!definition": [
+          2
+        ],
+        "grammaticality!and statistics": [
+          2
+        ],
+        "grammaticality!and rule books": [
+          2
+        ],
+        "grammaticality!model of": [
+          2
+        ]
+      },
+      "additional_passages": {}
+    },
+    "head": {
+      "chapters": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "index_entries": {
+        "head (function)!in phrase structure": [
+          1
+        ],
+        "head (function)": [
+          1,
+          3,
+          5,
+          6
+        ]
+      },
+      "additional_passages": {}
+    },
+    "indirect object": {
+      "chapters": [
+        5,
+        12
+      ],
+      "index_entries": {
+        "object (obj)!indirect": [
+          5,
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "intonation": {
+      "chapters": [
+        7,
+        10,
+        15,
+        19
+      ],
+      "index_entries": {
+        "intonation": [
+          7,
+          10,
+          15
+        ],
+        "intonation!functions of": [
+          7
+        ],
+        "intonation!of supplement": [
+          19
+        ]
+      },
+      "additional_passages": {}
+    },
+    "Jespersen’s cycle": {
+      "chapters": [
+        11,
+        20
+      ],
+      "index_entries": {
+        "jespersen's cycle": [
+          11,
+          20
+        ]
+      },
+      "additional_passages": {}
+    },
+    "lexical category": {
+      "chapters": [
+        1,
+        3,
+        6
+      ],
+      "index_entries": {
+        "category, linguistic!vs function": [
+          3,
+          6
+        ],
+        "category, linguistic!many-to-many relationship with functions": [
+          3
+        ],
+        "category, linguistic!defined": [
+          3
+        ],
+        "category, linguistic!lexical vs phrasal": [
+          3
+        ]
+      },
+      "additional_passages": {
+        "1": "01 key concepts.tex:15; basic lexical categories learning objective"
+      }
+    },
+    "lexical verb": {
+      "chapters": [
+        1,
+        5
+      ],
+      "index_entries": {
+        "lexical verb!vs auxiliary": [
+          5
+        ]
+      },
+      "additional_passages": {
+        "1": "01 key concepts.tex:544; lexical verb forms in answer key"
+      }
+    },
+    "light verb construction": {
+      "chapters": [
+        12
+      ],
+      "index_entries": {
+        "construction!light verb": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "linking": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "linking": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "many-to-many relationship": {
+      "chapters": [
+        3
+      ],
+      "index_entries": {
+        "many-to-many relationships!between categories and functions": [
+          3
+        ]
+      },
+      "additional_passages": {}
+    },
+    "modal auxiliary": {
+      "chapters": [
+        1,
+        5,
+        11,
+        18
+      ],
+      "index_entries": {
+        "modal auxiliary verb": [
+          1,
+          5,
+          11,
+          18
+        ],
+        "modal auxiliary verb!negative form": [
+          5
+        ],
+        "modal auxiliary verb!defectiveness": [
+          5
+        ],
+        "modal auxiliary verb!contracted form": [
+          5
+        ],
+        "modal auxiliary verb!present-tense form": [
+          5
+        ],
+        "modal auxiliary verb!past-tense form": [
+          5
+        ],
+        "modal auxiliary verb!tense vs time": [
+          5
+        ]
+      },
+      "additional_passages": {}
+    },
+    "modality": {
+      "chapters": [
+        5
+      ],
+      "index_entries": {
+        "modality": [
+          5
+        ]
+      },
+      "additional_passages": {}
+    },
+    "modification test": {
+      "chapters": [
+        4
+      ],
+      "index_entries": {},
+      "additional_passages": {
+        "4": "04 advPs and PPs.tex:279; Test 1"
+      }
+    },
+    "necessary condition": {
+      "chapters": [
+        1,
+        2
+      ],
+      "index_entries": {
+        "necessary and sufficient conditions": [
+          1,
+          2
+        ]
+      },
+      "additional_passages": {}
+    },
+    "negative polarity item": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {
+        "non-affirmative (context, etc.)!items": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "NICER properties": {
+      "chapters": [
+        1,
+        5,
+        10
+      ],
+      "index_entries": {
+        "auxiliary verb!nicer properties": [
+          1,
+          5,
+          10
+        ],
+        "nicer properties": [
+          5
+        ]
+      },
+      "additional_passages": {}
+    },
+    "non-affirmative item": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {
+        "non-affirmative (context, etc.)!items": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "normativity": {
+      "chapters": [
+        2
+      ],
+      "index_entries": {
+        "normativity": [
+          2
+        ],
+        "normativity!definition": [
+          2
+        ]
+      },
+      "additional_passages": {}
+    },
+    "noun": {
+      "chapters": [
+        1,
+        3,
+        6,
+        12
+      ],
+      "index_entries": {
+        "noun, noun phrase (np)": [
+          1,
+          3,
+          6
+        ],
+        "noun, noun phrase (np)!denotation": [
+          1
+        ],
+        "noun, noun phrase (np)!vs verb": [
+          1
+        ],
+        "noun, noun phrase (np)!definition challenge": [
+          1
+        ],
+        "noun, noun phrase (np)!properties of": [
+          1
+        ],
+        "noun, noun phrase (np)!functions as subject/object": [
+          1
+        ],
+        "noun, noun phrase (np)!possessive": [
+          1
+        ],
+        "noun, noun phrase (np)!plural form": [
+          1
+        ],
+        "noun, noun phrase (np)!functions of np!subject": [
+          12
+        ],
+        "noun, noun phrase (np)!functions of np!object": [
+          12
+        ],
+        "noun, noun phrase (np)!functions of np!modifier": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "noun phrase (NP)": {
+      "chapters": [
+        1,
+        3,
+        6,
+        12
+      ],
+      "index_entries": {
+        "noun, noun phrase (np)": [
+          1,
+          3,
+          6
+        ],
+        "noun, noun phrase (np)!denotation": [
+          1
+        ],
+        "noun, noun phrase (np)!vs verb": [
+          1
+        ],
+        "noun, noun phrase (np)!definition challenge": [
+          1
+        ],
+        "noun, noun phrase (np)!properties of": [
+          1
+        ],
+        "noun, noun phrase (np)!functions as subject/object": [
+          1
+        ],
+        "noun, noun phrase (np)!possessive": [
+          1
+        ],
+        "noun, noun phrase (np)!plural form": [
+          1
+        ],
+        "noun, noun phrase (np)!functions of np!subject": [
+          12
+        ],
+        "noun, noun phrase (np)!functions of np!object": [
+          12
+        ],
+        "noun, noun phrase (np)!functions of np!modifier": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "noun, count / non-count": {
+      "chapters": [
+        1
+      ],
+      "index_entries": {
+        "countability (count vs non-count noun)": [
+          1
+        ],
+        "countability (count vs non-count noun)!and determiner": [
+          1
+        ],
+        "countability (count vs non-count noun)!cross-linguistic variation": [
+          1
+        ]
+      },
+      "additional_passages": {}
+    },
+    "NP-complement view": {
+      "chapters": [
+        4
+      ],
+      "index_entries": {
+        "np-complement view of prepositions": [
+          4
+        ]
+      },
+      "additional_passages": {}
+    },
+    "nucleus": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "nucleus (syllable)": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "onset": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "onset": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "aspect": {
+      "chapters": [
+        5,
+        20
+      ],
+      "index_entries": {
+        "aspect": [
+          5
+        ],
+        "aspect!perfect": [
+          5
+        ],
+        "aspect!system of": [
+          5
+        ],
+        "aspect!perfect-progressive (aspect)": [
+          5
+        ],
+        "aspect!progressive (uses)": [
+          20
+        ],
+        "aspect!progressive vs simple": [
+          20
+        ]
+      },
+      "additional_passages": {}
+    },
+    "particle": {
+      "chapters": [
+        4
+      ],
+      "index_entries": {
+        "particle": [
+          4
+        ]
+      },
+      "additional_passages": {}
+    },
+    "participle": {
+      "chapters": [
+        5
+      ],
+      "index_entries": {
+        "participle!present": [
+          5
+        ],
+        "participle!past": [
+          5
+        ],
+        "participle": [
+          5
+        ]
+      },
+      "additional_passages": {}
+    },
+    "perfect aspect": {
+      "chapters": [
+        5
+      ],
+      "index_entries": {
+        "aspect!perfect": [
+          5
+        ]
+      },
+      "additional_passages": {}
+    },
+    "phoneme": {
+      "chapters": [
+        7,
+        9
+      ],
+      "index_entries": {
+        "phoneme": [
+          7,
+          9
+        ],
+        "phoneme!as mental category": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "phonotactics": {
+      "chapters": [
+        7,
+        9
+      ],
+      "index_entries": {
+        "phonotactics": [
+          7,
+          9
+        ],
+        "phonotactics!and learner errors": [
+          7
+        ],
+        "phonotactics!constraints on onsets \\& codas": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "phrase": {
+      "chapters": [
+        1,
+        18
+      ],
+      "index_entries": {
+        "phrase!technical vs everyday meaning": [
+          1
+        ],
+        "phrase!as a headed structure": [
+          1
+        ],
+        "phrase!no ``subordinator phrase''": [
+          18
+        ]
+      },
+      "additional_passages": {}
+    },
+    "phrasal category": {
+      "chapters": [
+        1,
+        3,
+        6
+      ],
+      "index_entries": {
+        "category, linguistic!lexical vs phrasal": [
+          3
+        ]
+      },
+      "additional_passages": {
+        "1": "01 key concepts.tex:570; lexical and phrasal categories discussion",
+        "6": "06 trees.tex:168; lexical/phrasal tree labels"
+      }
+    },
+    "phrasal verb": {
+      "chapters": [
+        4
+      ],
+      "index_entries": {
+        "phrasal verb": [
+          4
+        ]
+      },
+      "additional_passages": {}
+    },
+    "plural": {
+      "chapters": [
+        1,
+        20
+      ],
+      "index_entries": {
+        "plural!plural-only noun": [
+          1
+        ],
+        "plural!irregular": [
+          20
+        ]
+      },
+      "additional_passages": {}
+    },
+    "polarity sensitivity": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {
+        "polarity (positive vs negative)!sensitivity": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "positive polarity item": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {
+        "positive polarity item (ppi)": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "pragmatic negation": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {
+        "negation!pragmatic": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "predicative complement": {
+      "chapters": [
+        4,
+        5
+      ],
+      "index_entries": {
+        "predicative complement": [
+          5
+        ]
+      },
+      "additional_passages": {
+        "4": "04 advPs and PPs.tex:285; PPs as predicative complements"
+      }
+    },
+    "predicative complement test": {
+      "chapters": [
+        4
+      ],
+      "index_entries": {},
+      "additional_passages": {
+        "4": "04 advPs and PPs.tex:282; Test 2"
+      }
+    },
+    "preposition fronting": {
+      "chapters": [
+        4,
+        10,
+        19
+      ],
+      "index_entries": {
+        "fronting!of pp": [
+          10
+        ],
+        "preposition, preposition phrase (pp)!fronting with wh- (pied-piping)": [
+          19
+        ]
+      },
+      "additional_passages": {
+        "4": "04 advPs and PPs.tex:708–718; fronting versus stranding explanation"
+      }
+    },
+    "preposition phrase (PP)": {
+      "chapters": [
+        3,
+        4,
+        5,
+        6,
+        12,
+        15,
+        18,
+        19
+      ],
+      "index_entries": {
+        "preposition, preposition phrase (pp)": [
+          3,
+          4,
+          6
+        ],
+        "preposition, preposition phrase (pp)!vs ``conjunction''": [
+          4
+        ],
+        "preposition, preposition phrase (pp)!flexible-complement view": [
+          4
+        ],
+        "preposition, preposition phrase (pp)!because@because": [
+          4,
+          15
+        ],
+        "preposition, preposition phrase (pp)!challenges for learners": [
+          4
+        ],
+        "preposition, preposition phrase (pp)!selection of (collocation)": [
+          4
+        ],
+        "preposition, preposition phrase (pp)!if (conditional)@if (conditional)": [
+          4,
+          5
+        ],
+        "preposition, preposition phrase (pp)!functions of pp!subject": [
+          12
+        ],
+        "preposition, preposition phrase (pp)!than@than": [
+          18
+        ],
+        "preposition, preposition phrase (pp)!as@as": [
+          18
+        ],
+        "preposition, preposition phrase (pp)!as subject": [
+          19
+        ],
+        "preposition, preposition phrase (pp)!fronting with wh- (pied-piping)": [
+          19
+        ]
+      },
+      "additional_passages": {}
+    },
+    "preposition stranding": {
+      "chapters": [
+        4,
+        19
+      ],
+      "index_entries": {
+        "preposition stranding": [
+          4,
+          19
+        ]
+      },
+      "additional_passages": {}
+    },
+    "progressive aspect": {
+      "chapters": [
+        5,
+        20
+      ],
+      "index_entries": {
+        "progressive aspect": [
+          5
+        ],
+        "progressive aspect!social spread of futurate": [
+          20
+        ]
+      },
+      "additional_passages": {}
+    },
+    "reduction": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "reduction!in connected speech": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "resultative construction": {
+      "chapters": [
+        12
+      ],
+      "index_entries": {
+        "construction!resultative": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "rhythm": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "rhythm": [
+          7
+        ],
+        "rhythm!stress-timed vs syllable-timed": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "scope of negation": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {
+        "scope": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "semantic bleaching": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {},
+      "additional_passages": {
+        "11": "11 negation.tex:75; not bleached of its nothing meaning"
+      }
+    },
+    "serial verb construction": {
+      "chapters": [
+        12
+      ],
+      "index_entries": {
+        "construction!serial verb constructions": [
+          12
+        ]
+      },
+      "additional_passages": {}
+    },
+    "shibboleth": {
+      "chapters": [
+        2
+      ],
+      "index_entries": {
+        "shibboleth": [
+          2
+        ],
+        "shibboleth!gate-keeping function": [
+          2
+        ],
+        "shibboleth!origin of term": [
+          2
+        ],
+        "shibboleth!example of": [
+          2
+        ]
+      },
+      "additional_passages": {}
+    },
+    "sibilant": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "sibilant": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "singular": {
+      "chapters": [
+        1,
+        5
+      ],
+      "index_entries": {
+        "agreement!and third person singular": [
+          1
+        ],
+        "third-person singular present form": [
+          5
+        ]
+      },
+      "additional_passages": {}
+    },
+    "Standard English": {
+      "chapters": [
+        2,
+        3,
+        11,
+        20
+      ],
+      "index_entries": {
+        "standard english": [
+          2,
+          11,
+          20
+        ],
+        "standard english!not inherently superior": [
+          2
+        ],
+        "standard english!as a sociopolitical marker": [
+          2
+        ],
+        "standard english!definition (lack of brief)": [
+          2
+        ],
+        "standard english!canadian": [
+          2
+        ],
+        "standard english!british": [
+          2
+        ],
+        "standard english!singapore": [
+          2
+        ],
+        "standard english!as a cluster of dialects": [
+          2
+        ],
+        "standard english!regional differences": [
+          2
+        ],
+        "standard english!focus of book": [
+          3
+        ]
+      },
+      "additional_passages": {}
+    },
+    "Standard Englishes": {
+      "chapters": [
+        2,
+        3,
+        11,
+        20
+      ],
+      "index_entries": {
+        "standard english": [
+          2,
+          11,
+          20
+        ],
+        "standard english!not inherently superior": [
+          2
+        ],
+        "standard english!as a sociopolitical marker": [
+          2
+        ],
+        "standard english!definition (lack of brief)": [
+          2
+        ],
+        "standard english!canadian": [
+          2
+        ],
+        "standard english!british": [
+          2
+        ],
+        "standard english!singapore": [
+          2
+        ],
+        "standard english!as a cluster of dialects": [
+          2
+        ],
+        "standard english!regional differences": [
+          2
+        ],
+        "standard english!focus of book": [
+          3
+        ]
+      },
+      "additional_passages": {}
+    },
+    "stress": {
+      "chapters": [
+        7,
+        9
+      ],
+      "index_entries": {
+        "stress": [
+          7,
+          9
+        ],
+        "stress!word stress": [
+          7
+        ],
+        "stress!sentence stress": [
+          7
+        ],
+        "stress!contrastive/focus": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "sub-clausal negation": {
+      "chapters": [
+        11
+      ],
+      "index_entries": {
+        "negation!sub-clausal": [
+          11
+        ]
+      },
+      "additional_passages": {}
+    },
+    "subject": {
+      "chapters": [
+        1,
+        3,
+        5,
+        6,
+        10,
+        12,
+        14,
+        15,
+        18,
+        19
+      ],
+      "index_entries": {
+        "subject (subj)": [
+          1,
+          5,
+          14
+        ],
+        "subject (subj)!agreement with verb": [
+          1
+        ],
+        "subject (subj)!defined": [
+          3
+        ],
+        "subject (subj)!and auxiliaries": [
+          5
+        ],
+        "subject (subj)!": [
+          6,
+          10,
+          18
+        ],
+        "subject (subj)!and inversion": [
+          10
+        ],
+        "subject (subj)!and interrogatives": [
+          10
+        ],
+        "subject (subj)!characteristics of": [
+          12
+        ],
+        "subject (subj)!position relative to verb": [
+          12
+        ],
+        "subject (subj)!denotation": [
+          12
+        ],
+        "subject (subj)!and active vs passive": [
+          12
+        ],
+        "subject (subj)!pronoun case": [
+          12
+        ],
+        "subject (subj)!denotation!agent/actor": [
+          12
+        ],
+        "subject (subj)!denotation!patient/recipient": [
+          12
+        ],
+        "subject (subj)!denotation!instrument": [
+          12
+        ],
+        "subject (subj)!subject-verb agreement": [
+          12
+        ],
+        "subject (subj)!categories functioning as": [
+          12
+        ],
+        "subject (subj)!licensing": [
+          12
+        ],
+        "subject (subj)!dropping": [
+          12
+        ],
+        "subject (subj)!dropping!in other languages (italian, japanese)": [
+          12
+        ],
+        "subject (subj)!dropping!in english": [
+          12
+        ],
+        "subject (subj)!ellipsis": [
+          15
+        ],
+        "subject (subj)!gap position": [
+          19
+        ],
+        "subject (subj)!overt subject banned in infinitival relatives": [
+          19
+        ],
+        "subject (subj)!gap vs object gap": [
+          19
+        ]
+      },
+      "additional_passages": {}
+    },
+    "sufficient condition": {
+      "chapters": [
+        1,
+        2
+      ],
+      "index_entries": {
+        "necessary and sufficient conditions": [
+          1,
+          2
+        ]
+      },
+      "additional_passages": {}
+    },
+    "suprasegmental": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "suprasegmental": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    },
+    "syllable": {
+      "chapters": [
+        7,
+        9
+      ],
+      "index_entries": {
+        "syllable!structure": [
+          7
+        ],
+        "syllable": [
+          7,
+          9
+        ]
+      },
+      "additional_passages": {}
+    },
+    "syntactic function": {
+      "chapters": [
+        3,
+        6,
+        19
+      ],
+      "index_entries": {
+        "function, syntactic!vs category": [
+          3
+        ],
+        "function, syntactic!many-to-many relationship with categories": [
+          3
+        ],
+        "function, syntactic!relational nature of": [
+          3
+        ],
+        "function, syntactic!defined": [
+          3
+        ],
+        "function, syntactic!list of": [
+          3
+        ],
+        "function, syntactic!labels in trees": [
+          6
+        ],
+        "function, syntactic!labels in trees!head-pre": [
+          19
+        ]
+      },
+      "additional_passages": {}
+    },
+    "tense": {
+      "chapters": [
+        5,
+        15,
+        20
+      ],
+      "index_entries": {
+        "tense!present": [
+          5,
+          20
+        ],
+        "tense!past": [
+          5,
+          15,
+          20
+        ],
+        "tense": [
+          5
+        ],
+        "tense!vs time": [
+          5
+        ],
+        "tense!system of": [
+          5
+        ]
+      },
+      "additional_passages": {}
+    },
+    "verb": {
+      "chapters": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        15
+      ],
+      "index_entries": {
+        "verb, verb phrase (vp)": [
+          1,
+          3,
+          5
+        ],
+        "verb, verb phrase (vp)!vs noun": [
+          1
+        ],
+        "verb, verb phrase (vp)!denotation": [
+          1
+        ],
+        "verb, verb phrase (vp)!forms (-s, -ing, past)": [
+          1
+        ],
+        "verb, verb phrase (vp)!modified by adverb phrase": [
+          1
+        ],
+        "verb, verb phrase (vp)!head": [
+          1
+        ],
+        "verb, verb phrase (vp)!complementation of": [
+          4,
+          5
+        ],
+        "verb, verb phrase (vp)!as subject": [
+          12
+        ],
+        "verb, verb phrase (vp)!ellipsis": [
+          15
+        ]
+      },
+      "additional_passages": {}
+    },
+    "verb phrase (VP)": {
+      "chapters": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        15
+      ],
+      "index_entries": {
+        "verb, verb phrase (vp)": [
+          1,
+          3,
+          5
+        ],
+        "verb, verb phrase (vp)!vs noun": [
+          1
+        ],
+        "verb, verb phrase (vp)!denotation": [
+          1
+        ],
+        "verb, verb phrase (vp)!forms (-s, -ing, past)": [
+          1
+        ],
+        "verb, verb phrase (vp)!modified by adverb phrase": [
+          1
+        ],
+        "verb, verb phrase (vp)!head": [
+          1
+        ],
+        "verb, verb phrase (vp)!complementation of": [
+          4,
+          5
+        ],
+        "verb, verb phrase (vp)!as subject": [
+          12
+        ],
+        "verb, verb phrase (vp)!ellipsis": [
+          15
+        ]
+      },
+      "additional_passages": {}
+    },
+    "voicing": {
+      "chapters": [
+        7
+      ],
+      "index_entries": {
+        "voicing": [
+          7
+        ],
+        "voicing!and inflectional endings": [
+          7
+        ]
+      },
+      "additional_passages": {}
+    }
+  },
+  "verified": {
+    "definitions_unchanged": 96,
+    "chapter_2_deck_all_members": 10,
+    "cumulative_through_2_all_members": 34,
+    "chapter_switch_restart_again_and_completion": true,
+    "empty_chapter_to_cumulative": true,
+    "all_chapters": 96,
+    "keyboard_button_activation": true
+  },
+  "publication": {
+    "commit": "29c4d29",
+    "verified_at": "2026-09-09T22:36:15.986746+00:00",
+    "url": "https://brettreynolds.ca/language-landscapes/glossary-trainer.html",
+    "live_source_matches": true
+  }
+}

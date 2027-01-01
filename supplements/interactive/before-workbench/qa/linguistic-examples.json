@@ -1,0 +1,58 @@
+[
+  {
+    "text": "before dinner",
+    "focus": "before",
+    "note": "NP complement"
+  },
+  {
+    "text": "before he arrives",
+    "focus": "before",
+    "note": "Clause complement"
+  },
+  {
+    "text": "I've seen it before",
+    "focus": "before",
+    "note": "No complement"
+  },
+  {
+    "text": "right before lunch",
+    "focus": "before",
+    "note": "Possible in the intended reading"
+  },
+  {
+    "text": "very before lunch",
+    "focus": "before",
+    "bad": true,
+    "note": "Unacceptable in that reading"
+  },
+  {
+    "text": "very quickly",
+    "focus": "quickly",
+    "note": "Possible"
+  },
+  {
+    "text": "right quickly",
+    "focus": "quickly",
+    "bad": true,
+    "note": "Unacceptable in the reading compared here"
+  },
+  {
+    "text": "The power remained off",
+    "focus": "off"
+  },
+  {
+    "text": "Is he in?",
+    "focus": "in"
+  },
+  {
+    "text": "that was before",
+    "focus": "before",
+    "note": "Possible as a complete utterance"
+  },
+  {
+    "text": "that was probably",
+    "focus": "probably",
+    "bad": true,
+    "note": "Unacceptable as a complete utterance in the intended reading"
+  }
+]

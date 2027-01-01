@@ -1,0 +1,85 @@
+{
+  "title": "What makes soup soup?",
+  "author": "Brett Reynolds",
+  "route": "Accepted narration with locally rendered teaching graphics",
+  "status": "complete_rendered_for_review",
+  "further_generation_credits": 0,
+  "source_audio": "supplements/audio/pilot-2026-09/final/reading-a.wav",
+  "source_sha256": "d5300c6cd8a2fed3fa12042b81e3e8e60433d04d538ea26de63652d99e65f55a",
+  "source_transcript": "supplements/audio/pilot-2026-09/final/reading-a.txt",
+  "source_map": [
+    {
+      "id": "soup-and-definitions",
+      "source_in": 13.8,
+      "source_out": 241.32,
+      "video_in": 0.5,
+      "video_out": 228.02,
+      "first_words": "And we'll start",
+      "last_words": "Nouns can be action words too."
+    },
+    {
+      "id": "counter-examples",
+      "source_in": 322.3,
+      "source_out": 383.02,
+      "video_in": 228.02,
+      "video_out": 288.74,
+      "first_words": "Our goal is not only",
+      "last_words": "can be verbs."
+    },
+    {
+      "id": "teaching-purpose",
+      "source_in": 479.58,
+      "source_out": 515.5,
+      "video_in": 288.74,
+      "video_out": 324.66,
+      "first_words": "As language teachers",
+      "last_words": "for you and for your students."
+    }
+  ],
+  "intro_silence": 0.5,
+  "outro_silence": 3.0,
+  "duration_seconds": 327.66,
+  "sample_rate": 44100,
+  "audio_processing": "Three source excerpts in order; 5 ms edge ramps in quiet gaps; final post-sentence inhale removed with a 40 ms fade in the preceding silence; unchanged speech speed, levels, and video timeline.",
+  "ending_repair": {
+    "reason": "Brett heard an intake of breath after the final sentence, implying continuation.",
+    "source_fade_start": 514.6,
+    "source_silent_from": 514.64,
+    "video_fade_start": 323.76,
+    "video_silent_from": 323.8,
+    "wording": "Complete final sentence retained; only the following quiet gap and inhale changed."
+  },
+  "word_count": 761,
+  "caption_count": 73,
+  "caption_alignment": "Local Whisper timing aligned to the accepted transcript; no ASR wording substituted.",
+  "on_screen_presenter_seconds": 0,
+  "paid_presenter_trial": "Stopped by Brett because its value did not justify the credits.",
+  "files": {
+    "README.txt": "4ddd2c87433399025c7aa003e6d03f3377fb4e7da9b45f80c00dd8d16210f233",
+    "what-makes-soup-soup.mp4": "6ac6bdf3aed6027c9e4a4395f0256ef98fcf638f63a1a58f1db186e00ea59a87",
+    "what-makes-soup-soup.mp3": "784e23130281556dcfbb70b4d6afb91777d90e2efac09566b0c83c3c11990ed4",
+    "what-makes-soup-soup.wav": "3578bf439343cfab4d2e1462ba3115b47147a709ef3699fc40083a1d82f677de",
+    "what-makes-soup-soup.txt": "196a1b42ac44cde9488b9191ac973ed1be22b4a0f4e859c27716a32412e09bbe",
+    "what-makes-soup-soup.srt": "b929ebf1e3a4a12db9209a2525eaa908d3c5a55eca3cd1b8d74e344dd35015c1",
+    "what-makes-soup-soup.vtt": "0963f63cd1d55ada12fc5e664f05074796f65618d7f88a73c2901165ff378254",
+    "SHA256SUMS.txt": "99b9cb8ca2388c1920f35e29afcb38f3fc2e7262d5a111cdcdb4264fb7728ada"
+  },
+  "updated_at": "2026-09-07T12:45:43+00:00",
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 25,
+    "pixel_format": "yuv420p",
+    "captions": "Optional English mov_text track plus SRT and WebVTT sidecars",
+    "scene_count": 45,
+    "encoded_duration_seconds": 327.68
+  },
+  "verification": "evidence/final-checks/verification.json",
+  "completed_video_user_review": "Pending; acceptance applies to the reused narration.",
+  "package": {
+    "path": "what-makes-soup-soup.zip",
+    "sha256": "64213701d1817a712b0868b495227cc88687f17888d95eea9d706f57c2f007cd",
+    "size_bytes": 36158508,
+    "integrity_check": "Passed; all contents match repaired final files."
+  }
+}
