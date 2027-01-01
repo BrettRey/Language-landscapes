@@ -23,7 +23,7 @@ claim:
 ---
 # Language Landscapes -- STATUS
 
-The [corrected English author’s edition and buildable source](https://github.com/BrettRey/Language-landscapes/releases/tag/en-2027-01) appeared on 1 January 2027. The 2026 publisher’s edition remains the version of record.
+The [corrected English author’s edition and buildable source](https://github.com/BrettRey/Language-landscapes/releases/tag/en-2027-01.1) appeared on 1 January 2027. The 2026 publisher’s edition remains the version of record.
 <!-- SUMMARY: Published textbook; Chapters 1–5 audio and approved errata live; Chapter 6 syntax-tree builder published and linked from the book hub · status: current · updated: 2026-10-04 -->
 
 **Status:** **Published July 12, 2026.** Live at [langsci-press.org/catalog/book/555](https://langsci-press.org/catalog/book/555); publication confirmed July 16. DOI: [10.5281/zenodo.20612113](https://doi.org/10.5281/zenodo.20612113). ISBN (PDF) 978-3-96110-585-4, ISBN (Softcover) 978-3-98554-202-4. Textbooks in Language Sciences vol. 19. CC BY 4.0.
