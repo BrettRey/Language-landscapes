@@ -1,0 +1,10 @@
+\backmatter
+\phantomsection%this allows hyperlink in ToC to work
+{\sloppy\printbibliography[heading=references]}
+\cleardoublepage
+
+\ohead{Author index}
+\printindex[aut]
+\cleardoublepage
+
+\IfFileExists{book-indexes.tex}{\input{book-indexes.tex}}{}\ohead{}

@@ -1,0 +1,1 @@
+English corrected author’s edition, January 2027. Run bash build.sh with Python 3, XeLaTeX, MakeIndex, Biber, xdvipdfmx, the LangSci dependencies and fonts from localpackages.tex. This edition uses a simplified cover and regenerates indexes from this copy.
